@@ -228,6 +228,7 @@
   }
   function renderWallet(bump) {
     $('#stitchCount').textContent = PR.stitches;
+    markDailyWheel();
     if (bump) { const w = $('#wallet'); w.classList.remove('bump'); void w.offsetWidth; w.classList.add('bump'); Sound.coin(); }
   }
 
@@ -380,6 +381,83 @@
         <div class="wheel-actions" id="wheelActions"></div>
       </div></div>`, 'wide-card wheel-card');
     wheelButtons();
+  }
+  /* ---------- daily wheel: one free spin a day for stitches ---------- */
+  const DW_COLS = ['#ffd3e2', '#cfe8ff', '#d8f5d0', '#fff1b8', '#e6d8ff'];
+  function dailyWheelSVG() {
+    const n = TT.DAILY_WHEEL.length, w = 360 / n;
+    let segs = '';
+    TT.DAILY_WHEEL.forEach((v, i) => {
+      const a = i * w, jack = i === 0;
+      segs += `<path d="M0,0 L${pt(a - w / 2, 100)} A100,100 0 0 1 ${pt(a + w / 2, 100)}Z" fill="${jack ? '#ffcf3f' : DW_COLS[i % DW_COLS.length]}" stroke="#5b3f58" stroke-width="2.5"/>`;
+      if (jack) segs += `<g transform="rotate(${a})">${TT.star(0, -88, 6.5, '#fff', 1.8)}</g>`;
+      segs += `<text transform="rotate(${a}) translate(0 ${jack ? -54 : -62}) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-family="Sniglet, 'Baloo 2', sans-serif" font-weight="800" font-size="${jack ? 15 : 14}" fill="#5b3f58">${v}</text>`;
+    });
+    for (let i = 0; i < n; i++) { const [x, y] = pt(i * w + w / 2, 94).split(',').map(Number); segs += TT.C(x, y, 2.8, '#fffdf9', 1.6); }
+    return `<svg class="wheel" viewBox="-112 -118 224 230" role="img" aria-label="Daily wheel">
+      <circle r="106" fill="#8a6bd1" stroke="#5b3f58" stroke-width="4"/>
+      <g id="wheelSpin" transform="rotate(${wheelAngle})">${segs}</g>
+      <circle r="16" fill="#fffdf9" stroke="#5b3f58" stroke-width="4"/>${TT.star(0, 1, 9, '#ffcf3f', 2)}
+      <g id="wheelPointer"><path d="M-12,-116 L12,-116 L0,-90Z" fill="#ff6f96" stroke="#5b3f58" stroke-width="3.5" stroke-linejoin="round"/></g></svg>`;
+  }
+  function openDailyWheel() {
+    wheelAngle = 0; wheelBusy = false;
+    sheet('Daily wheel', `<div class="wheel-wrap">
+      <div class="wheel-box">${dailyWheelSVG()}</div>
+      <div class="wheel-side">
+        <p class="wheel-for">One free spin every day</p><p class="unlock-name">Spin for stitches!</p>
+        <p class="modal-sub">Every space wins stitches. Land on the gold star for the <b>1000 stitch jackpot</b> (1 in 20 chance)!</p>
+        <p class="wheel-msg" id="wheelMsg" role="status" aria-live="polite"></p>
+        <div class="wheel-actions" id="wheelActions"></div>
+      </div></div>`, 'wide-card wheel-card');
+    dailyButtons();
+  }
+  function dailyButtons() {
+    const box = $('#wheelActions'); if (!box) return;
+    box.innerHTML = TT.dailyWheelReady()
+      ? `<button class="btn-big" type="button" data-dailyspin>Spin! <span class="price r-common">★ free</span></button>`
+      : `<p class="wheel-bal">You've spun today. Come back tomorrow for another free spin!</p>`;
+  }
+  function markDailyWheel() { const w = $('#wallet'); if (w) w.classList.toggle('has-spin', TT.dailyWheelReady()); }
+  function spinDailyWheel() {
+    if (wheelBusy) return;
+    const res = TT.spinDaily();
+    if (!res) return dailyButtons();
+    wheelBusy = true; markDailyWheel();
+    $('#wheelMsg').textContent = 'Spinning…';
+    $('#wheelActions').querySelectorAll('button').forEach(b => { b.disabled = true; });
+    const n = TT.DAILY_WHEEL.length, w = 360 / n;
+    const from = wheelAngle;
+    const to = Math.ceil(from / 360) * 360 + 360 * (5 + Math.floor(Math.random() * 2)) + (360 - res.space * w) % 360 + (Math.random() * w * 0.6 - w * 0.3);
+    const dur = 5200 + Math.random() * 900, t0 = performance.now();
+    const ease = k => 1 - Math.pow(1 - k, 4);
+    let lastPeg = Math.floor((from + w / 2) / w);
+    Sound.whoosh();
+    const g = $('#wheelSpin'), ptr = $('#wheelPointer');
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      wheelAngle = from + (to - from) * ease(k);
+      if (g && g.isConnected) g.setAttribute('transform', `rotate(${wheelAngle.toFixed(2)})`);
+      const peg = Math.floor((wheelAngle + w / 2) / w);
+      if (peg !== lastPeg) {
+        lastPeg = peg; Sound.tone(1250 + Math.random() * 120, 0.02, 'square', 0.035);
+        if (ptr && ptr.isConnected) { ptr.classList.remove('flick'); void ptr.getBoundingClientRect(); ptr.classList.add('flick'); }
+      }
+      if (k < 1) return requestAnimationFrame(step);
+      wheelBusy = false; wheelAngle = to % 360;
+      renderWallet(true);
+      const msg = $('#wheelMsg');
+      if (res.jackpot) {
+        if (msg) msg.innerHTML = `<b>JACKPOT!</b> You won 1000 stitches!`;
+        Sound.cheer(); toast('JACKPOT! +1000 stitches!');
+        if (!$('#sheet').hidden) celebrate('glitter');
+      } else {
+        if (msg) msg.innerHTML = `<b>+${res.prize} stitches!</b>`;
+        Sound.sparkle(); toast(`+${res.prize} stitches from the daily wheel`);
+      }
+      dailyButtons();
+    };
+    requestAnimationFrame(step);
   }
   function wheelButtons(won) {
     const box = $('#wheelActions'); if (!box || !pendingUnlock) return;
@@ -1118,8 +1196,8 @@
         <div class="tiers"><span class="rarity r-common">Common · under 80</span><span class="rarity r-rare">Rare · 80+</span><span class="rarity r-super">Super rare · 150+</span><span class="rarity r-legend">Legendary · 220+</span></div>
         <ul class="earn-list"><li><b>Daily challenge</b> 6 stitches a star when you get 3 stars or more, plus a streak bonus</li><li><b>Any challenge</b> 3 stitches a star when you get 3 stars or more, up to ${TT.DAILY_CAP} a day (${TT.challengeCapLeft()} left today)</li>
         <li><b>Games</b> up to 12 for 5 stars, no daily limit. Playing the same game again pays a bit less each time (down to 1), so mix it up!</li>
-        <li><b>Fashion show</b> 8 stitches, twice a day</li><li><b>Photos</b> 3 for your first photo and 3 for your first group photo each day</li><li><b>Sharing a look</b> 2 a day</li></ul>
-        <button class="btn-big" type="button" data-gochallenge>Earn stitches now</button>`);
+        <li><b>Fashion show</b> 8 stitches, twice a day</li><li><b>Photos</b> 3 for your first photo and 3 for your first group photo each day</li><li><b>Sharing a look</b> 2 a day</li><li><b>Daily wheel</b> one free spin a day (Menu → Daily wheel), with a 1000 stitch jackpot</li></ul>
+        <div class="wallet-btns">${TT.dailyWheelReady() ? '<button class="btn-big" type="button" data-dailywheel>★ Spin the daily wheel</button>' : ''}<button class="${TT.dailyWheelReady() ? 'btn-soft' : 'btn-big'}" type="button" data-gochallenge>Earn stitches now</button></div>`);
     });
 
     $('#photoQr') && $('#photoQr').addEventListener('change', e => { try { localStorage.setItem('tt-photo-qr', e.target.checked ? '1' : '0'); } catch (err) { } Sound.tap(); drawPhoto(); });
@@ -1155,6 +1233,7 @@
       $('#menu').hidden = true;
       const k = b.dataset.menu;
       if (k === 'games') openGames();
+      if (k === 'dailywheel') openDailyWheel();
       if (k === 'town') openTown();
       if (k === 'album') openTown('album');
       if (k === 'sound') $('#soundBtn').click();
@@ -1176,6 +1255,8 @@
       if (t.closest('[data-unlock]')) return doUnlock();
       if (t.closest('[data-wheel]')) { Sound.tap(); return openWheel(); }
       if (t.closest('[data-spinnow]')) return spinWheel();
+      if (t.closest('[data-dailywheel]')) { Sound.tap(); return openDailyWheel(); }
+      if (t.closest('[data-dailyspin]')) return spinDailyWheel();
       if (t.closest('[data-wear]')) { const p = pendingUnlock; closeModal($('#sheet')); pendingUnlock = null; if (p) p.apply(); return; }
       if (t.closest('[data-gochallenge]')) { closeModal($('#sheet')); return openChallengePicker(); }
       if (t.closest('[data-pickdaily]')) { setChallenge(TT.dailyChallenge(), true); closeModal($('#sheet')); Sound.tap(); return; }

@@ -57,10 +57,12 @@ Rules:
 - Audience: kids 8–12, mostly on iPhone/iPad. Always check new UI at iPhone 13, iPad Mini and desktop sizes
   (Playwright, `devices['iPhone 13']`), and make sure nothing runs off the screen.
 - Economy (keep these rules unless Adolph changes them):
-  - Style challenges: 3 stitches a star with 3+ stars, only for improvements, 45/day cap. Daily challenge pays double
+  - Style challenges: 3 stitches a star with 3+ stars, only for improvements, 100/day cap. Daily challenge pays double
     plus a streak bonus. Fashion show 8, twice a day. Photos/save/share are small once-a-day bonuses.
   - Games (no daily cap): reward = max(1, round(base × 0.7^n)), base by stars 2/4/7/10/12, n = times that same game
     already paid today. See `TT.rewardGame` in `js/progress.js`.
+  - Daily wheel (`TT.DAILY_WHEEL` in `js/progress.js`): one free spin a day, 20 equal spaces of 3–25 stitches plus a
+    1000-stitch jackpot (exactly 1 in 20 = 5%). Doesn't count toward the challenge cap. Menu → Daily wheel; a gold dot on the wallet when ready.
   - Lucky wheel (locked items 80+ only): 10 spaces (item, All back, Half back, Free spin, 6 misses). Spin cost ≈16% of
     price so spinning always costs a bit more than buying on average (`TT.spinCost`).
   - Secret codes: only SHA-256 hashes live in `js/progress.js` (`CODES`); Adolph keeps the words. Never write the

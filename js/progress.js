@@ -56,6 +56,17 @@
     save();
     return { space, outcome, win: outcome === 'win', back, paid };
   };
+  /* daily wheel: one free spin a day for stitches (it doesn't count toward the challenge cap).
+     20 equal spaces, so the 1000-stitch jackpot is exactly 1 in 20 (5%). The result is saved the moment you spin. */
+  TT.DAILY_WHEEL = [1000, 5, 10, 3, 8, 5, 15, 3, 10, 5, 25, 3, 8, 5, 10, 3, 8, 5, 8, 3];
+  TT.dailyWheelReady = () => P.wheelDay !== TT.todayKey();
+  TT.spinDaily = function () {
+    if (!TT.dailyWheelReady()) return null;
+    const space = Math.floor(Math.random() * TT.DAILY_WHEEL.length);
+    const prize = TT.DAILY_WHEEL[space];
+    P.wheelDay = TT.todayKey(); P.stitches += prize; save();
+    return { space, prize, jackpot: space === 0 };
+  };
   /* rarity tiers by price, shown on price tags and in the unlock window */
   TT.rarity = n => n >= 220 ? { id: 'legend', name: 'Legendary' } : n >= 150 ? { id: 'super', name: 'Super rare' } : n >= 80 ? { id: 'rare', name: 'Rare' } : { id: 'common', name: 'Common' };
   TT.countUnlockables = function () {
@@ -105,7 +116,7 @@
      - regular challenges pay at most DAILY_CAP stitches a day (the daily challenge doesn't count toward it) */
   TT.MIN_STARS = 3;
   TT.MIN_SCORE = 55;
-  TT.DAILY_CAP = 45;
+  TT.DAILY_CAP = 100;
   TT.challengeCapLeft = () => Math.max(0, TT.DAILY_CAP - (P.perDay[`${TT.todayKey()}:chcap`] || 0));
   TT.rewardChallenge = function (chId, stars, isDaily) {
     const day = TT.todayKey();

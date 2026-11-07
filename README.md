@@ -35,7 +35,8 @@ Most clothes come in **20 colors** (plus a color mixer), a second **trim color**
 - **Stitches & unlockables**: earn stitches and spend them on 52 locked goodies in four rarity tiers (Common, Rare, Super rare, Legendary, from 40 to 335 stitches): 6 rare critters (capybara, narwhal, alpaca…), gold and cosmic colors, galaxy and glitter fabrics, gowns, wings, hats, pets, scenes, effects and poses.
 - **Style challenges with a real judge**: 32 challenges. Every item has theme tags, and each challenge is a set of rules (enough beach items? the right scene? one color head to toe? three patterns?). The judge scores each rule, gives 1 to 5 stars and tells you exactly what to add.
 - **Daily challenge**: the same challenge for everyone each day, double stitches and a streak bonus.
-- **No spamming for stitches**: a challenge only pays with 3 stars or more (a score of 55+), only once a day for each challenge, and regular challenges pay at most 45 stitches a day.
+- **No spamming for stitches**: a challenge only pays with 3 stars or more (a score of 55+), only once a day for each challenge, and regular challenges pay at most 100 stitches a day.
+- **Daily wheel**: one free spin a day (Menu → Daily wheel) for 3–25 stitches, with a 1 in 20 chance of a 1000 stitch jackpot.
 - **Games** (the 🎮 button): sixteen mini-games starring your own critter.
   - **Copycat Closet**: memorize an outfit, then rebuild it from four choices per piece (the last round adds a color trick).
   - **Customer Rush**: critter customers ask for a look ("Ready for a camping trip!"). Dress them before the timer runs out; the style judge scores each one. Love a customer? Name them and save them to your closet.
