@@ -36,7 +36,8 @@
       items: [['hat', 'pumpkinhat'], ['top', 'mummy'], ['back', 'vampcape'], ['hold', 'candybucket'], ['pet', 'jackpal']] },
     { month: 10, id: 'harvest', name: 'Cozy Harvest', emoji: '🍂', color: '#ffe4c4', ink: '#b8662e', blurb: 'Chunky sweaters, apple pie and a farm full of pumpkins.', ready: true, scene: 'harvestfarm',
       items: [['hat', 'leafcrown'], ['top', 'chunkyknit'], ['neck', 'blanketscarf'], ['hold', 'applepie'], ['pet', 'squirrel']] },
-    { month: 11, id: 'toyshop', name: 'Twinkle Toy Workshop', emoji: '🎁', color: '#ffe0e0', ink: '#c0444f', blurb: 'Help the toymakers wrap presents under twinkly lights.' }
+    { month: 11, id: 'toyshop', name: 'Twinkle Toy Workshop', emoji: '🎁', color: '#ffe0e0', ink: '#c0444f', blurb: 'Help the toymakers wrap presents under twinkly lights.', ready: true, scene: 'toyworkshop',
+      items: [['hat', 'elfhat'], ['top', 'twinklesweater'], ['back', 'giftpack'], ['hold', 'present'], ['pet', 'gingerbread']] }
   ];
   TT.eventById = id => TT.EVENTS.find(e => e.id === id) || null;
   TT.MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -136,6 +137,62 @@
     SYM(C(92, 86, 9.5, GOLD, 3) + C(89, 83, 2.5, '#fffdf9', 0)) + C(200, 18, 9.5, GOLD, 3) + C(197, 15, 2.5, '#fffdf9', 0) +
     [156, 178, 200, 222, 244].map((x, i) => P(`M${x},94 l6,8 l-6,8 l-6,-8z`, i % 2 ? c.fill : c.dark, 2)).join('')));
 
+  /* ================= December: Twinkle Toy Workshop ================= */
+  const BULBS = ['#ff6f86', '#ffe17a', '#9ee6c0', '#9cd3ff', '#cfa8ff'];
+  // a wavy string of twinkle lights from x0 to x1 around height y
+  const lights = (x0, x1, y, amp, n, sw = 2.5, r = 5) => {
+    let d = `M${x0},${y}`;
+    const pts = [];
+    for (let i = 1; i <= 24; i++) { const x = x0 + (x1 - x0) * i / 24; d += ` L${x.toFixed(1)},${(y + amp * Math.sin(i / 24 * Math.PI * 2)).toFixed(1)}`; }
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = x0 + (x1 - x0) * t; pts.push([x, y + amp * Math.sin(t * Math.PI * 2)]); }
+    return S(d, OL, sw) + pts.map(([x, yy], i) => E(x.toFixed(1), (yy + r).toFixed(1), r * 0.8, r * 1.15, BULBS[i % BULBS.length], 2.2)).join('');
+  };
+  const gift = (x, y, w, h, col, ribbon = '#fffdf9') => R(x, y, w, h, 6, col, 3) + R(x + w / 2 - 5, y, 10, h, 0, ribbon, 0) + R(x, y + h * 0.38, w, 9, 0, ribbon, 0) + R(x, y, w, h, 6, 'none', 3) +
+    P(`M${x + w / 2},${y} q-16,-14 -18,-2 q4,6 18,2z M${x + w / 2},${y} q16,-14 18,-2 q-4,6 -18,2z`, ribbon, 2.5);
+  TT.HATS.push(I('elfhat', 'Toymaker elf hat', c => P('M122,112 Q126,58 190,44 Q252,32 298,72 Q318,90 312,112 Q296,88 268,90 Q282,104 278,114Z', c.fill) +
+    S('M168,56 Q230,40 286,78', c.light, 4, 'opacity=".7"') + C(314, 118, 11, GOLD, 3) + S('M308,121 L320,121', OL, 2.5) +
+    R(114, 98, 172, 28, 13, '#fffdf9', 4) + [130, 158, 186, 214, 242, 270].map(x => C(x, 112, 4, c.dark, 0)).join('') +
+    leaf(150, 98, -150, '#7fcf8f', 2.5, 1.1) + leaf(150, 98, -20, '#7fcf8f', 2.5, 1.1) + C(146, 100, 5, '#ff6f86', 2.5) + C(156, 96, 5, '#ff6f86', 2.5), { event: 'toyshop', locked: 70, evColor: 'mint' }));
+  TT.TOPS.push(I('twinklesweater', 'Twinkle light sweater', c => T.longSl(c.fill, c.dark) + T.sl(S('M144,268 L126,296', c.dark, 3, 'stroke-dasharray="5 6"')) + T.body(350, c.fill) +
+    lights(132, 268, 274, 9, 6) + lights(132, 268, 314, -9, 6) + TT.star(200, 296, 9, GOLD, 2.5) +
+    P('M129,334 L271,334 L272,352 L128,352Z', c.dark, 3) + S('M140,336 L140,350 M156,336 L156,350 M172,336 L172,350 M188,336 L188,350 M212,336 L212,350 M228,336 L228,350 M244,336 L244,350 M260,336 L260,350', c.darker, 2), { event: 'toyshop', locked: 90, evColor: 'strawberry' }));
+  TT.BACK.push(I('giftpack', 'Gift backpack', c => ({
+    back: R(104, 250, 192, 130, 22, c.fill) + R(190, 250, 20, 130, 0, GOLD, 0) + R(104, 300, 192, 18, 0, GOLD, 0) + R(104, 250, 192, 130, 22, 'none', 4) +
+      P('M264,248 q-30,-34 -40,-8 q8,14 40,8z M264,248 q30,-34 40,-8 q-8,14 -40,8z', GOLD, 3) + C(264, 246, 7, GOLD, 3),
+    front: SYM(TUBE('M166,250 L160,334', 8, GOLD)) + SYM(C(160, 300, 5, '#fffdf9', 2.5))
+  }), { event: 'toyshop', locked: 80, evColor: 'strawberry' }));
+  TT.HOLD.push(I('present', 'Wrapped present', c => gift(258, 324, 56, 48, c.fill, '#fffdf9') + R(300, 356, 18, 12, 3, '#fff3c2', 2.5, 'transform="rotate(14 309 362)"') + TT.heart(309, 362, 3, '#ff6f86', 0), { event: 'toyshop', locked: 55, evColor: 'mint' }));
+  TT.PETS.push(I('gingerbread', 'Gingersnap', c => {
+    const G = '#d9945e';
+    return P('M70,386 L92,394 Q100,398 96,404 L84,402 L88,428 Q88,434 82,434 L74,434 L70,420 L66,434 L58,434 Q52,434 52,428 L56,402 L44,404 Q40,398 48,394Z', G, 3) +
+      C(70, 372, 15, G, 3) + S('M50,398 q4,-4 8,0 M82,398 q4,-4 8,0 M56,428 q4,-4 8,0 M76,428 q4,-4 8,0', '#fffdf9', 2.5) +
+      C(64, 370, 2.4, INK, 0) + C(76, 370, 2.4, INK, 0) + S('M64,377 Q70,382 76,377', '#fffdf9', 2.5) + E(58, 376, 3.5, 2.2, '#ff9ec0', 0) + E(82, 376, 3.5, 2.2, '#ff9ec0', 0) +
+      C(70, 400, 3.5, c.fill, 2) + C(70, 412, 3.5, c.fill, 2) + P('M60,388 L70,394 L80,388 L80,396 L70,392 L60,396Z', '#ff6f86', 2);
+  }, { event: 'toyshop', locked: 105 }));
+  TT.SCENES.push(I('toyworkshop', 'Toy workshop', () => {
+    let s = bg('#f6d6b4');
+    for (let x = 0; x < 400; x += 44) s += S(`M${x},0 L${x},300`, '#ebc49e', 4);
+    // snowy night window
+    s += R(28, 70, 120, 110, 14, '#4b4f8a', 4) + C(116, 98, 12, '#fff3c2', 0) + dots(951, 16, '#ffffff', 1.5, 3.2, 76, 170) + P('M30,158 Q70,144 110,156 Q130,150 146,156 L146,178 L30,178Z', '#ffffff', 0) +
+      S('M88,70 L88,180 M28,124 L148,124', '#c69c7a', 5) + R(22, 176, 132, 12, 5, '#c69c7a', 3);
+    // toy shelf
+    s += R(230, 60, 150, 10, 4, '#b98a6d', 3) + R(230, 136, 150, 10, 4, '#b98a6d', 3) +
+      R(244, 34, 24, 26, 4, '#ff9ec0', 2.5) + R(272, 40, 20, 20, 4, '#9cd3ff', 2.5) + `<text x="256" y="53" text-anchor="middle" font-family="Sniglet, sans-serif" font-weight="800" font-size="16" fill="#5b3f58">A</text>` +
+      C(320, 48, 12, '#ffe17a', 2.5) + S('M308,48 L332,48', '#ff6f86', 3) + C(352, 40, 9, '#c8996e', 2.5) + C(345, 33, 4, '#c8996e', 2) + C(359, 33, 4, '#c8996e', 2) + E(352, 54, 11, 8, '#c8996e', 2.5) +
+      R(246, 100, 16, 36, 5, '#ff6f86', 2.5) + C(254, 96, 7, '#ffe1c8', 2.5) + R(246, 88, 16, 8, 2, '#4f4560', 2) + P('M282,136 L298,104 L314,136Z', '#9ee6c0', 2.5) + C(298, 102, 4, GOLD, 2) +
+      R(330, 108, 36, 28, 5, '#cfa8ff', 2.5) + C(338, 136, 5, '#5b3f58', 2) + C(358, 136, 5, '#5b3f58', 2);
+    // twinkle lights across the top
+    s += lights(-10, 410, 14, 12, 12, 2.5, 6);
+    // workbench
+    s += R(214, 270, 196, 18, 6, '#c08a5e', 3) + R(228, 288, 14, 60, 3, '#b07a4e', 3) + R(384, 288, 14, 60, 3, '#b07a4e', 3) +
+      R(250, 248, 50, 22, 4, '#9cd3ff', 2.5) + C(262, 270, 6, '#5b3f58', 2) + C(290, 270, 6, '#5b3f58', 2) + R(318, 256, 6, 14, 2, '#b98a6d', 2) + R(310, 248, 22, 9, 3, '#c9cede', 2.5) +
+      S('M352,268 Q360,240 372,250 Q382,262 370,270', '#ff6f86', 4);
+    // floor and presents
+    s += ground(352, '#c98f62') + dots(952, 14, '#b67c50', 3, 5, 362, 460) +
+      gift(126, 418, 40, 32, '#9ee6c0', GOLD) + gift(334, 396, 56, 44, '#cfa8ff', GOLD) + gift(262, 424, 34, 26, '#ffe17a', '#ff6f86');
+    return s;
+  }));
+
   /* ---------------- theme tags for event items ---------------- */
   Object.assign(TT.TAGS.hat, { pumpkinhat: 'spooky autumn party halloween', leafcrown: 'autumn nature harvest fairy' });
   Object.assign(TT.TAGS.top, { mummy: 'spooky halloween', chunkyknit: 'cozy autumn winter harvest', jester: 'party royal music' });
@@ -145,6 +202,12 @@
   Object.assign(TT.TAGS.hold, { candybucket: 'spooky party food halloween', applepie: 'food chef autumn harvest' });
   Object.assign(TT.TAGS.pet, { jackpal: 'spooky autumn halloween', squirrel: 'autumn nature harvest' });
   Object.assign(TT.TAGS.scene, { pumpkinpatch: 'spooky autumn halloween party', harvestfarm: 'autumn nature garden harvest' });
+  Object.assign(TT.TAGS.hat, { elfhat: 'toyshop winter party cozy' });
+  Object.assign(TT.TAGS.top, { twinklesweater: 'toyshop winter cozy party' });
+  Object.assign(TT.TAGS.back, { giftpack: 'toyshop party' });
+  Object.assign(TT.TAGS.hold, { present: 'toyshop party' });
+  Object.assign(TT.TAGS.pet, { gingerbread: 'toyshop food winter' });
+  Object.assign(TT.TAGS.scene, { toyworkshop: 'toyshop winter cozy party' });
 
   /* ---------------- event challenges ----------------
      These pay like regular challenges. The first time you get 4 stars or more on one during the
@@ -162,6 +225,11 @@
       { id: 'ev-harvestfest', text: 'Help out at the harvest festival', prize: ['hat', 'leafcrown'], rules: [tg('harvest autumn', 3, 40, 'harvest things', 'Try a leaf crown, a chunky sweater or a blanket scarf.'), sc('harvest autumn', 25, 'Head to the harvest farm or the autumn park.'), { type: 'someColors', families: ['orange', 'brown', 'yellow', 'red'], min: 2, w: 15, tip: 'Use leafy colors: orange, red, yellow or brown.' }, dr(20)] },
       { id: 'ev-cocoa', text: 'Cozy up with cocoa on a chilly day', prize: ['top', 'chunkyknit'], rules: [tg('cozy', 3, 45, 'cozy things', 'Bundle up: a chunky sweater, a scarf, slippers or a beanie.'), { type: 'hold', tags: ['food', 'cozy', 'sleepy'], w: 20, tip: 'Hold something warm and snuggly, like a teacup or a pie.' }, { type: 'eyes', ids: ['happy', 'sleepy', 'sparkle'], w: 15, tip: 'Make your critter look happy and cozy.' }, dr(20)] },
       { id: 'ev-feast', text: 'Bring a pie to the thankful feast', prize: ['pet', 'squirrel'], rules: [{ type: 'hold', tags: ['harvest', 'food'], w: 30, tip: 'Bring something yummy, like an apple pie.' }, tg('fancy harvest', 2, 30, 'nice things', 'Dress a little nice for the feast: a bow, a scarf or a sweater.'), sc('harvest autumn cozy', 20, 'The harvest farm is perfect.'), dr(20)] }
+    ],
+    toyshop: [
+      { id: 'ev-wrapping', text: 'Help the toymakers wrap presents', prize: ['hat', 'elfhat'], rules: [tg('toyshop', 2, 35, 'toy workshop things', 'Dress like a toymaker: an elf hat, a twinkle light sweater or a gift backpack.'), { type: 'hold', tags: ['toyshop', 'party'], w: 25, tip: 'Hold a wrapped present (or something fun for a party).' }, sc('toyshop winter', 20, 'Head to the toy workshop.'), dr(20)] },
+      { id: 'ev-lightparade', text: 'Lead the twinkly holiday parade', prize: ['top', 'twinklesweater'], rules: [tg('winter cozy', 2, 30, 'wintry things', 'Bundle up: a sweater, a scarf, a beanie or boots.'), { type: 'someColors', families: ['red', 'green', 'white'], min: 2, w: 30, tip: 'Use holiday colors: red, green and white.' }, { type: 'notStand', w: 15, tip: 'Wave or march! Pick a fun pose.' }, dr(25)] },
+      { id: 'ev-snowynight', text: 'Deliver toys on a snowy night', prize: ['pet', 'gingerbread'], rules: [sc('winter toyshop', 25, 'Pick a snowy scene or the toy workshop.'), tg('winter', 2, 30, 'snowy-night things', 'Keep warm: a scarf, mittens, boots or a cozy hat.'), tg('toyshop party', 1, 25, 'a present', 'Bring a present to deliver!'), dr(20)] }
     ]
   };
   TT.eventChallenges = id => TT.EVENT_CHALLENGES[id] || [];

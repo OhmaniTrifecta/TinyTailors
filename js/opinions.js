@@ -24,14 +24,14 @@
     magic: 'magic things', school: 'school stuff', party: 'party things', knight: 'knight gear', winter: 'winter stuff', nature: 'nature things',
     rock: 'rock star stuff', fairy: 'fairy things', pirate: 'pirate gear', detective: 'detective gear', royal: 'royal things', hero: 'hero stuff',
     ballet: 'ballet things', summer: 'summer stuff', sea: 'ocean things', space: 'space stuff', rainbow: 'rainbow things', music: 'music things',
-    chef: 'chef stuff', halloween: 'Halloween costumes', harvest: 'harvest things'
+    chef: 'chef stuff', halloween: 'Halloween costumes', harvest: 'harvest things', toyshop: 'toy workshop things'
   };
   TT.THEME_WORD = WORD;
   const COLOR_WORD = { pink: 'pink', red: 'red', orange: 'orange', brown: 'brown', yellow: 'yellow', green: 'green', blue: 'blue', purple: 'purple', white: 'white', gray: 'gray', dark: 'midnight' };
   TT.COLOR_WORD = COLOR_WORD;
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const hash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
-  const ALL = Object.keys(WORD).filter(k => !['halloween', 'harvest'].includes(k));
+  const ALL = Object.keys(WORD).filter(k => !['halloween', 'harvest', 'toyshop'].includes(k));
   const FAMS = Object.keys(COLOR_WORD);
 
   /* opinions for any critter (new critters get stable made-up ones until they're listed above) */

@@ -70,8 +70,8 @@ Rules:
 - New systems (Oct 2026): monthly events, critter opinions, interactive scenes with a hidden friend per scene, photo booth,
   and the Town window (tailor shop career, critter house, sticker album). Face-off (2 players) is NOT built yet: Adolph is
   deciding between pass-and-play and a two-phone code duel. Critter mixing is postponed.
-- Monthly events (`js/events.js`): one per month, themes listed in `TT.EVENTS`. Only October (masquerade) and November
-  (harvest) have content (`ready: true`). To build the next month: add its items at the END of their lists with
+- Monthly events (`js/events.js`): one per month, themes listed in `TT.EVENTS`. October (masquerade), November (harvest) and
+  December (toyshop) have content (`ready: true`); January (icepalace) is next. To build the next month: add its items at the END of their lists with
   `event: '<id>'`, a `locked` price and an `evColor`, its scene, theme tags (include the event tag), 3 challenges in
   `TT.EVENT_CHALLENGES` (each with a `prize` item), then set `ready: true`, `scene` and `items`. Optional: photo booth
   stickers/frame and house furniture with `event: '<id>'`. Do it before the 1st of that month. Event items can only be won

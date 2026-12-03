@@ -20,7 +20,9 @@
     { id: 'cat', name: 'Kitty ears', draw: () => P('M-28,10 L-22,-22 L-6,-2Z M28,10 L22,-22 L6,-2Z', '#ffc98f', 4) + P('M-22,4 L-19,-12 L-11,-2Z M22,4 L19,-12 L11,-2Z', '#ffb3c8', 0) },
     { id: 'cloud', name: 'Cloud', draw: () => C(-14, 2, 14, '#fff', 3.5) + C(4, -6, 17, '#fff', 3.5) + C(20, 4, 12, '#fff', 3.5) + E(2, 10, 28, 9, '#fff', 0) },
     { id: 'pumpkin', name: 'Pumpkin', event: 'masquerade', draw: () => E(-12, 4, 14, 17, '#ffa05c', 3.5) + E(12, 4, 14, 17, '#ffa05c', 3.5) + E(0, 4, 14, 18, '#ffa05c', 3.5) + S('M0,-14 L3,-24', '#6bb27a', 4) + P('M-9,0 l5,-6 l5,6z M2,0 l5,-6 l5,6z', '#5b3f58', 0) + S('M-7,9 Q0,14 7,9', '#5b3f58', 2.5) },
-    { id: 'leaf', name: 'Autumn leaf', event: 'harvest', draw: () => P('M-20,14 Q-24,-18 18,-22 Q22,8 -20,14Z', '#ff9f5a', 3.5) + S('M-16,10 Q0,-4 14,-18', '#d9744e', 2.5) }
+    { id: 'leaf', name: 'Autumn leaf', event: 'harvest', draw: () => P('M-20,14 Q-24,-18 18,-22 Q22,8 -20,14Z', '#ff9f5a', 3.5) + S('M-16,10 Q0,-4 14,-18', '#d9744e', 2.5) },
+    { id: 'giftbox', name: 'Present', event: 'toyshop', draw: () => R(-24, -16, 48, 40, 6, '#ff6f86', 3.5) + R(-5, -16, 10, 40, 0, '#ffe17a', 0) + R(-24, -2, 48, 9, 0, '#ffe17a', 0) + R(-24, -16, 48, 40, 6, 'none', 3.5) + P('M0,-16 q-16,-14 -18,-2 q4,6 18,2z M0,-16 q16,-14 18,-2 q-4,6 -18,2z', '#ffe17a', 2.5) },
+    { id: 'candycane', name: 'Candy cane', event: 'toyshop', draw: () => S('M6,28 L6,-10 Q6,-26 -8,-26 Q-22,-26 -22,-12', OL, 13) + S('M6,28 L6,-10 Q6,-26 -8,-26 Q-22,-26 -22,-12', '#fffdf9', 8) + S('M6,28 L6,-10 Q6,-26 -8,-26 Q-22,-26 -22,-12', '#ff6f86', 8, 'stroke-dasharray="6 6"') },
   ];
   /* speech bubbles: a word inside a bubble */
   const WORDS = ['Hi!', 'Wow!', 'So cute!', 'Best friends!', 'Ta-da!', 'Yay!', 'I love it!', 'Boo!'];
@@ -39,7 +41,8 @@
     { id: 'film', name: 'Film strip', draw: (w, h) => R(0, 0, w, 30, 0, '#4f4560', 0) + R(0, h - 30, w, 30, 0, '#4f4560', 0) + Array.from({ length: Math.ceil(w / 34) }, (_, i) => R(8 + i * 34, 8, 18, 14, 3, '#fffdf9', 0) + R(8 + i * 34, h - 22, 18, 14, 3, '#fffdf9', 0)).join('') },
     { id: 'confetti', name: 'Confetti', draw: (w, h) => { const r = TT.rng(77); let s = ''; for (let i = 0; i < 46; i++) { const x = r() * w, y = r() * h; if (x > 50 && x < w - 50 && y > 50 && y < h - 50) continue; s += R(x, y, 7, 13, 2, ['#ff9ec0', '#ffe17a', '#9ee6c0', '#9cd3ff', '#cfa8ff'][i % 5], 0, TT.rot(r() * 180, x, y)); } return s; } },
     { id: 'spooky', name: 'Spooky', event: 'masquerade', draw: (w, h) => edge(w, h, (x, y, i) => i % 3 === 0 ? E(x, y, 11, 10, '#ffa05c', 2.5) + S(`M${x},${y - 10} l2,-5`, '#6bb27a', 3) : C(x, y, 5, '#cfa8ff', 2)) },
-    { id: 'leaves', name: 'Falling leaves', event: 'harvest', draw: (w, h) => edge(w, h, (x, y, i) => P(`M${x - 9},${y + 6} Q${x - 11},${y - 8} ${x + 8},${y - 10} Q${x + 10},${y + 4} ${x - 9},${y + 6}Z`, ['#ff9f5a', '#ffcf5a', '#ff7d6b'][i % 3], 2.5)) }
+    { id: 'leaves', name: 'Falling leaves', event: 'harvest', draw: (w, h) => edge(w, h, (x, y, i) => P(`M${x - 9},${y + 6} Q${x - 11},${y - 8} ${x + 8},${y - 10} Q${x + 10},${y + 4} ${x - 9},${y + 6}Z`, ['#ff9f5a', '#ffcf5a', '#ff7d6b'][i % 3], 2.5)) },
+    { id: 'twinkle', name: 'Twinkle lights', event: 'toyshop', draw: (w, h) => edge(w, h, (x, y, i) => E(x, y, 7, 10, ['#ff6f86', '#ffe17a', '#9ee6c0', '#9cd3ff', '#cfa8ff'][i % 5], 2.5) + R(x - 4, y - 14, 8, 6, 2, '#5b3f58', 0)) },
   ];
   function edge(w, h, f) {
     let s = '', i = 0;
