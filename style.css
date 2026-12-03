@@ -397,6 +397,8 @@ svg { display: block; }
 .closet-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; font-weight: 700; }
 .closet-bar svg { width: 22px; height: 22px; }
 .closet-bar button[disabled] { opacity: .45; cursor: default; }
+.show-music { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.show-music select { font: inherit; font-weight: 700; color: var(--ink); background: #fffdf9; border: 2.5px solid var(--ink); border-radius: 999px; padding: 6px 12px; max-width: 200px; }
 .look.picked { outline: 4px solid var(--berry); outline-offset: 2px; }
 .pick-num { position: absolute; top: -8px; right: -8px; width: 30px; height: 30px; border-radius: 50%; background: var(--berry); color: #fff; font-style: normal; font-weight: 800; display: grid; place-items: center; border: 2.5px solid var(--ink); }
 

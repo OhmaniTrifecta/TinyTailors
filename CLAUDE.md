@@ -82,6 +82,8 @@ Rules:
   shop's own money and only buy shop upgrades/paint. House furniture (10–120) and rooms (60/90/150) cost stitches.
 - QR codes (`js/qr.js`, built in, no library): share window, full-screen view (small, below/beside the critter, on by default; QR button hides it, remembered), optional on single photos (not group photos),
   always on paper doll/coloring pages. They link to `TT.lookLink(code)` (the live site unless already on a tinytailors host).
+- Runway Rhythm timing: the song clock uses `getOutputTimestamp()` when available (`Sound.playSong` → `clockMs(at)`), taps are judged by
+  their event `timeStamp`, and each device learns a tap offset (±120 ms, saved as `tt-rh-offset`). Poses can draw extras with `draw(pose)` (the 67 pose).
 - Closet holds 30 looks; when full, the player picks which look to remove (`addToCloset` in `js/app.js`).
 - Credit on the title screen: "App design by Sophia and Sabrina Pernal" (no year).
 - After any change: bump `?v=` in index.html, commit with the attribution lines, push to `main`.

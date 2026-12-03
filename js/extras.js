@@ -21,6 +21,11 @@
   TT.ANIMALS.push(
     A('cockatiel', 'Cockatiel', { tall: 1, fur: '#fff0a8', alt: '#fff9dc', ears: 'crest', marks: ['cockatiel'], muzzle: 'none', beakMouth: true, tail: 'longbird', foot: '#f2b6a8', mouthY: 218, locked: 225 })
   );
+  // players' ideas (Nov 2026)
+  TT.ANIMALS.push(
+    A('flamingo', 'Flamingo', { tall: 1, fur: '#ff7fb6', alt: '#ffd3e6', ears: 'none', extra: ['flamtuft'], muzzle: 'flamingo', tail: 'flamingo', foot: '#ff5c9e', mouthY: null }),
+    A('goat', 'Goat', { fur: '#f2ece3', alt: '#fffaf3', inner: '#ffc4cf', ears: 'goat', extra: ['goathorns', 'beard'], muzzle: 'horse', tail: 'stub', mouthY: 224 })
+  );
 
   /* ---------- tops ---------- */
   TT.TOPS.push(
@@ -72,6 +77,14 @@
     I('diamond', 'Diamond shades', c => SYM(P('M162,148 L188,172 L162,198 L136,172Z', c.fill, 4, 'fill-opacity=".85"') + S('M152,166 L160,158', '#ffffff', 3.5) + TT.star(176, 158, 5, '#ffffff', 0, 0.35, 4)) + TUBE('M186,170 Q200,164 214,170', 3, c.dark), { locked: 75 }),
     I('galaxygoggles', 'Galaxy goggles', c => TUBE('M100,172 L300,172', 9, c.dark) + SYM(`<circle cx="162" cy="172" r="23" fill="#3d3478" stroke="${OL}" stroke-width="12"/><circle cx="162" cy="172" r="23" fill="none" stroke="${c.fill}" stroke-width="6"/>` +
       C(154, 166, 2, '#ffffff', 0) + C(170, 178, 1.5, '#ffe17a', 0) + C(166, 162, 1.2, '#ffffff', 0) + TT.star(158, 180, 3.5, '#c8b6ff', 0, 0.4, 4)) + TUBE('M186,172 L214,172', 4, c.fill), { locked: 90 })
+  );
+  // players' ideas (Nov 2026): a sleep mask in every color (pick it in the color dots)
+  TT.FACE.push(
+    I('sleepmask', 'Sleep mask', c => TUBE('M100,166 L300,166', 7, c.dark) +
+      P('M120,170 Q118,140 162,144 Q200,152 238,144 Q282,140 280,170 Q280,204 238,200 Q200,190 162,200 Q120,204 120,170Z', c.fill) +
+      S('M128,170 Q128,150 162,152 Q200,160 238,152 Q272,150 272,170', c.light, 3, 'stroke-dasharray="5 6" opacity=".9"') +
+      SYM(S('M146,174 Q162,188 178,174', OL, 4) + S('M151,182 l-4,7 M162,186 l0,8 M173,182 l4,7', OL, 3)) +
+      TT.star(200, 160, 6, '#ffe17a', 2) + C(214, 188, 2.5, '#fffdf9', 0) + C(186, 188, 2.5, '#fffdf9', 0))
   );
 
   /* ---------- neckwear ---------- */
@@ -145,6 +158,14 @@
     I('balloonfx', 'Floating balloons', (c, an) => particles(23, 9, 'fx-rise', (x, y, k, i) => S(`M${x},${y + 24} q4,12 -2,24`, OL, 1.5) + E(x, y, 14, 17, CONF[i % 6], 3), an, [8, 13]), { locked: 100 })
   );
 
+  /* the 67 pose: paws up like a balance scale, with a big 6 over one paw and a 7 over the other */
+  const pawAt = (x, y, deg, cx, cy) => { const a = deg * Math.PI / 180; return [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)]; };
+  const bigNum = (x, y, t, fill) => C(x, y, 28, '#fffdf9', 4) + `<text x="${x.toFixed(1)}" y="${(y + 1).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Sniglet, 'Baloo 2', sans-serif" font-weight="800" font-size="40" fill="${fill}" stroke="${OL}" stroke-width="2.5" paint-order="stroke">${t}</text>`;
+  function sixSeven(p) {
+    const [lx, ly] = pawAt(115, 329, p.l, 152, 266), [rx, ry] = pawAt(285, 329, p.r, 248, 266);
+    return bigNum(lx - 6, ly - 46, '6', '#ff6f96') + bigNum(rx + 6, ry - 46, '7', '#7c9fe0');
+  }
+
   /* ---------- poses ----------
      l / r : arm rotation in degrees (left arm + raises it, right arm − raises it)
      tilt  : head tilt, lift : hop the whole body up */
@@ -159,9 +180,15 @@
     { id: 'dab', name: 'Dab', l: 96, r: -55, tilt: 12 },
     { id: 'lean', name: 'Chill', l: 12, r: -12, tilt: 10 },
     { id: 'superstar', name: 'Superstar', l: 100, r: -30, tilt: -6, lift: -12, locked: 110 },
-    { id: 'ballerina', name: 'Ballerina', l: 102, r: -102, lift: -16, tilt: 3, locked: 110 }
+    { id: 'ballerina', name: 'Ballerina', l: 102, r: -102, lift: -16, tilt: 3, locked: 110 },
+    // players' ideas (Nov 2026): dance moves for the dance battle, and the 67 pose
+    { id: 'disco', name: 'Disco', l: -18, r: -118, tilt: -8 },
+    { id: 'groove', name: 'Groove', l: 40, r: 40, tilt: -10, lift: -6 },
+    { id: 'twirl', name: 'Twirl', l: 112, r: -52, tilt: 8, lift: -14 },
+    { id: 'robot', name: 'Robot', l: 62, r: 0, tilt: 0 },
+    { id: 'sixseven', name: '67', l: 46, r: -20, tilt: 6, draw: sixSeven }
   ].map(p => Object.assign({ tilt: 0, lift: 0, draw: () => '' }, p));
-  TT.DANCE = ['hooray', 'tada', 'wave', 'dab', 'jump', 'point', 'hooray', 'stand'];
+  TT.DANCE = ['hooray', 'tada', 'disco', 'wave', 'dab', 'groove', 'jump', 'point', 'twirl', 'hooray', 'stand'];
 
   /* ---------- moods: quick face presets ---------- */
   TT.MOODS = [

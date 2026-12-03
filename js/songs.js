@@ -19,7 +19,12 @@
     { id: 'jazz', name: 'Jazz Paws', mood: 'Cool and swingy', level: 2, beat: 390, bar: 4, style: 'jazz', lead: 'sine', lanes: ['D5', 'F5', 'A5', 'C6'], bass: ['D3', 'G3', 'C3', 'A2'], minor: true, color: '#e3e0ff' },
     { id: 'hiphop', name: 'Hip-Hop Hamster', mood: 'Chill head-bopper', level: 2, beat: 440, bar: 4, style: 'hiphop', lead: 'triangle', lanes: ['C5', 'Eb5', 'G5', 'Bb5'], bass: ['C3', 'Ab2', 'Eb3', 'Bb2'], minor: true, color: '#f0e2ff' },
     { id: 'waltz', name: 'Moonlight Waltz', mood: 'Twirly 1-2-3', level: 1, beat: 420, bar: 3, style: 'waltz', lead: 'sine', lanes: ['G4', 'B4', 'D5', 'G5'], bass: ['G2', 'C3', 'D3', 'G2'], color: '#dfe8ff' },
-    { id: 'lullaby', name: 'Sleepy Lullaby', mood: 'Slow and dreamy', level: 1, beat: 520, bar: 4, style: 'lullaby', lead: 'sine', lanes: ['E5', 'G5', 'A5', 'C6'], bass: ['C3', 'A2', 'F2', 'G2'], color: '#e8f4ff' }
+    { id: 'lullaby', name: 'Sleepy Lullaby', mood: 'Slow and dreamy', level: 1, beat: 520, bar: 4, style: 'lullaby', lead: 'sine', lanes: ['E5', 'G5', 'A5', 'C6'], bass: ['C3', 'A2', 'F2', 'G2'], color: '#e8f4ff' },
+    // players' ideas (Nov 2026): more songs for the fashion show and Runway Rhythm
+    { id: 'glitter', name: 'Glitter Groove', mood: 'Sparkly dance party', level: 2, beat: 320, bar: 4, style: 'disco', lead: 'triangle', lanes: ['D5', 'F#5', 'A5', 'D6'], bass: ['D3', 'B2', 'G2', 'A2'], color: '#ffe0f4' },
+    { id: 'candy', name: 'Candy Coaster', mood: 'Zippy arcade fun', level: 1, beat: 380, bar: 4, style: 'chip', lead: 'square', lanes: ['C5', 'E5', 'G5', 'C6'], bass: ['C3', 'A2', 'F2', 'G2'], color: '#dff6ff' },
+    { id: 'catwalk', name: 'Catwalk Cool', mood: 'Smooth runway beat', level: 3, beat: 350, bar: 4, style: 'hiphop', lead: 'sine', lanes: ['A4', 'C5', 'E5', 'G5'], bass: ['A2', 'F2', 'D3', 'E3'], minor: true, color: '#e8e0ff' },
+    { id: 'sunny', name: 'Sunny Strut', mood: 'Happy summer stroll', level: 1, beat: 410, bar: 4, style: 'latin', lead: 'triangle', lanes: ['G4', 'B4', 'D5', 'G5'], bass: ['G2', 'C3', 'D3', 'G2'], color: '#fff4cc' }
   ];
   TT.songById = id => TT.SONGS.find(s => s.id === id) || TT.SONGS[0];
   TT.SONG_LEVEL = ['', 'Easy', 'Medium', 'Tricky'];

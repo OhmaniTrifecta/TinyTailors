@@ -118,7 +118,8 @@ window.TT = window.TT || {};
     { id: 'gold', name: 'Gold', hex: '#f2c14e', locked: 55 },
     { id: 'silver', name: 'Silver', hex: '#cfd5e3', locked: 40 },
     { id: 'rosegold', name: 'Rose gold', hex: '#efb3a3', locked: 50 },
-    { id: 'cosmic', name: 'Cosmic', hex: '#3d3478', locked: 65 }
+    { id: 'cosmic', name: 'Cosmic', hex: '#3d3478', locked: 65 },
+    { id: 'deepteal', name: 'Teal', hex: '#2fb3ac' }
   ];
   TT.FUR = [
     { id: 'natural', name: 'Natural', hex: null },
@@ -135,7 +136,8 @@ window.TT = window.TT || {};
     { id: 'babyblue', name: 'Baby blue', hex: '#bfe0ff' },
     { id: 'lemon', name: 'Lemon', hex: '#fff09a' },
     { id: 'goldfur', name: 'Golden', hex: '#f2c14e', locked: 85 },
-    { id: 'starry', name: 'Starry night', hex: '#6f63b8', locked: 105 }
+    { id: 'starry', name: 'Starry night', hex: '#6f63b8', locked: 105 },
+    { id: 'tealfur', name: 'Teal', hex: '#5fcfc8' }
   ];
 
   /* ---------- fabric patterns ---------- */

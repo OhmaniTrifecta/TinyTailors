@@ -613,6 +613,7 @@
   let closet = store.get(closetKey, []).map(sanitize).slice(0, 30);
   let closetMode = null; // null | 'show' | 'group'
   let picked = [];
+  let showSong = ''; // fashion show music ('' = surprise me)
   function renderCloset() {
     $('#closetCount').textContent = closet.length;
     const g = $('#closetGrid');
@@ -620,6 +621,7 @@
     if (closetMode) {
       const [min, max] = closetMode === 'show' ? [2, 5] : [2, 4];
       bar.innerHTML = `<span>${closetMode === 'show' ? 'Pick 2 to 5 models for the runway' : 'Pick 2 to 4 friends for the photo'} · ${picked.length} picked</span>
+        ${closetMode === 'show' ? `<label class="show-music">♪ Music <select id="showSong"><option value="">Surprise me!</option>${TT.SONGS.map(sg => `<option value="${sg.id}"${showSong === sg.id ? ' selected' : ''}>${esc(sg.name)}</option>`).join('')}</select></label>` : ''}
         <button class="btn-big" type="button" data-start ${picked.length < min || picked.length > max ? 'disabled' : ''}>${closetMode === 'show' ? 'Start the show!' : 'Take the photo'}</button>
         <button class="mini ghost" type="button" data-cancel>Cancel</button>`;
     } else {
@@ -666,7 +668,7 @@
     closetMode = null; picked = [];
     closeModal($('#closet'));
     if (mode === 'show') {
-      TT.runFashionShow(looks, { onEnd: n => { if (n) renderWallet(true); } });
+      TT.runFashionShow(looks, { song: showSong, onEnd: n => { if (n) renderWallet(true); } });
     } else {
       const inner = TT.groupPhotoSVG(looks, looks[0].scene.id);
       booth(inner, 600, 460, looks.map(l => l.name || 'Pal').join(' & ').slice(0, 40), 'group');
@@ -1210,6 +1212,7 @@
       });
     });
     $('#closetBtn').addEventListener('click', () => { closetMode = null; picked = []; renderCloset(); openModal('#closet'); });
+    $('#closet').addEventListener('change', e => { if (e.target.id === 'showSong') { showSong = e.target.value; Sound.tap(); } });
     $('#closet').addEventListener('click', e => {
       const t = e.target;
       const del = t.closest('[data-del]');

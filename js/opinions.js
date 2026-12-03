@@ -15,7 +15,7 @@
     redpanda: ['autumn', 'cozy', 'sporty', 'red'], elephant: ['music', 'sea', 'spooky', 'blue'], giraffe: ['royal', 'garden', 'winter', 'yellow'],
     capybara: ['sleepy', 'beach', 'rock', 'orange'], otter: ['sea', 'food', 'school', 'brown'], sloth: ['sleepy', 'cozy', 'sporty', 'green'],
     alpaca: ['fancy', 'music', 'rainy', 'white'], narwhal: ['sea', 'magic', 'rock', 'blue'], bat: ['spooky', 'music', 'summer', 'purple'],
-    cockatiel: ['music', 'party', 'sleepy', 'yellow']
+    cockatiel: ['music', 'party', 'sleepy', 'yellow'], flamingo: ['beach', 'fancy', 'winter', 'pink'], goat: ['adventure', 'nature', 'fancy', 'white']
   };
   // how a critter says each kind of thing
   const WORD = {

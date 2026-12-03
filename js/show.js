@@ -35,7 +35,7 @@
     running = { stop };
     wrap.querySelector('#showClose').addEventListener('click', () => { stop(); opts.onClose && opts.onClose(); });
     // a random song from the library, long enough for every model's walk
-    const song = TT.SONGS[Math.floor(Math.random() * TT.SONGS.length)];
+    const song = (opts.song && TT.SONGS.find(s => s.id === opts.song)) || TT.SONGS[Math.floor(Math.random() * TT.SONGS.length)];
     TT.Sound.playSong(TT.songFor(song, looks.length * 5 + 1), 0.05);
     wrap.querySelector('.show-label').insertAdjacentHTML('beforeend', ` · ♪ ${song.name.replace(/[<>&]/g, '')}`);
 

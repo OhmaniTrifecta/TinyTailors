@@ -93,9 +93,24 @@
         o.connect(g).connect(bus);
         o.start(t); o.stop(t + e.d + 0.03);
       });
+      /* "what you hear right now", in ms since the song started.
+         Best: getOutputTimestamp() says exactly which audio moment is coming out of the speaker at a given time.
+         Otherwise: ctx.currentTime (it moves in little jumps, so we smooth it with the regular clock) minus the output delay.
+         at = a performance.now() time (e.g. a tap's timeStamp), so taps are judged by when the finger landed. */
+      let lastCT = -1, lastPN = 0;
+      const heard = (at = performance.now()) => {
+        if (ctx.state !== 'running') return at - fallback0;
+        if (ctx.getOutputTimestamp) {
+          const ts = ctx.getOutputTimestamp();
+          if (ts && ts.performanceTime > 0 && ts.contextTime > 0) return (ts.contextTime - start) * 1000 + (at - ts.performanceTime);
+        }
+        const ct = ctx.currentTime, pn = performance.now();
+        if (ct !== lastCT) { lastCT = ct; lastPN = pn; }
+        return (ct - start) * 1000 + Math.min(60, pn - lastPN) - (pn - at) - lat;
+      };
       const s = {
         // if the browser hasn't let audio start yet, keep time with the regular clock so the game never freezes
-        clockMs: () => ctx.state === 'running' ? (ctx.currentTime - start) * 1000 - lat : performance.now() - fallback0,
+        clockMs: heard,
         stop: () => { try { bus.gain.cancelScheduledValues(ctx.currentTime); bus.gain.setValueAtTime(0, ctx.currentTime); bus.disconnect(); } catch (e) { } }
       };
       this.song = s;

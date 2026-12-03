@@ -339,7 +339,11 @@
       { pose: 'tada', label: 'Ta-da!', color: '#ffe17a', keys: ['ArrowUp', '3', 'j', 'J'] },
       { pose: 'jump', label: 'Jump!', color: '#cfa8ff', keys: ['ArrowRight', '4', 'k', 'K'] }
     ];
-    const LEAD = 2000, FALL = 1700, WIN = 190, PERFECT = 85;
+    const LEAD = 2000, FALL = 1700, WIN = 190, PERFECT = 90;
+    /* tap timing: every phone and headphone is a little different, so the game learns how early or late
+       this device's taps land (from good hits) and remembers it. Clamped so it can never drift far. */
+    const OFF_KEY = 'tt-rh-offset';
+    let offset = 0; try { offset = Math.max(-120, Math.min(120, +localStorage.getItem(OFF_KEY) || 0)); } catch (e) { }
     // pick a song first (tap ▶ to hear a little of it)
     setBar('Runway Rhythm', '');
     const best = loadBest();
@@ -389,18 +393,22 @@
     let score = 0, streak = 0, bestStreak = 0, hits = 0, perfects = 0, poseTimer = 0, cur = 'stand';
     // the music and the stars come from the same chart and run on the audio clock, so they stay together
     const music = Sound.playSong(built.events, LEAD / 1000);
-    const clock = () => music.clockMs();
+    const clock = at => music.clockMs(at) - offset;
+    const offs = [];
     const timeOf = nt => nt.ms;
     const setPose = p => { if (cur !== p) { cur = p; crit.innerHTML = frames[p]; } };
     const say = (txt, col) => { word.textContent = txt; word.setAttribute('fill', col); word.animate([{ transform: 'scale(1.25)', transformOrigin: '300px 60px' }, { transform: 'scale(1)', transformOrigin: '300px 60px' }], { duration: 220 }); };
-    function hit(lane) {
-      const now = clock();
+    function hit(lane, at) {
+      const now = clock(at);
       const pad = root.querySelector(`.rh-pad[data-lane="${lane}"]`); if (pad) { pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); }
       let best = null, bd = 1e9;
       notes.forEach(nt => { if (nt.state || nt.lane !== lane) return; const d = Math.abs(now - timeOf(nt)); if (d < bd) { bd = d; best = nt; } });
       setPose(LANES[lane].pose); clearTimeout(poseTimer); poseTimer = setTimeout(() => setPose('stand'), 320);
       if (!best || bd > WIN) { Sound.tone(220, 0.08, 'sine', 0.06); return; }
       best.state = 1; hits++; streak++; bestStreak = Math.max(bestStreak, streak);
+      // learn this device's timing: nudge the offset toward the middle of recent hits
+      offs.push(now - timeOf(best)); if (offs.length > 9) offs.shift();
+      if (offs.length >= 5) { const m = offs.slice().sort((a, b) => a - b)[offs.length >> 1]; offset = Math.max(-120, Math.min(120, offset + m * 0.25)); }
       const perfect = bd <= PERFECT; if (perfect) perfects++;
       score += (perfect ? 100 : 60) + Math.min(50, streak * 2);
       say(perfect ? 'Perfect!' : 'Good!', perfect ? '#ffe17a' : '#9ee6c0');
@@ -409,9 +417,11 @@
       $('#rhScore').textContent = score;
       $('#rhFlash').innerHTML = `<circle cx="${120 + Math.random() * 360}" cy="${290 + Math.random() * 20}" r="22" fill="#fff" opacity=".85" class="flash"/>`;
     }
-    root.querySelectorAll('.rh-pad').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); hit(+b.dataset.lane); }));
-    keyHandler = e => { if (e.repeat) return; const i = LANES.findIndex(l => l.keys.includes(e.key)); if (i >= 0) { e.preventDefault(); hit(i); } };
-    cleanup.push(() => clearTimeout(poseTimer));
+    // judge each tap by when the finger touched the screen (its timeStamp), not when the page got around to it
+    const tapAt = e => (e.timeStamp > 0 && Math.abs(performance.now() - e.timeStamp) < 250) ? e.timeStamp : performance.now();
+    root.querySelectorAll('.rh-pad').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); hit(+b.dataset.lane, tapAt(e)); }));
+    keyHandler = e => { if (e.repeat) return; const i = LANES.findIndex(l => l.keys.includes(e.key)); if (i >= 0) { e.preventDefault(); hit(i, tapAt(e)); } };
+    cleanup.push(() => { clearTimeout(poseTimer); try { localStorage.setItem(OFF_KEY, String(Math.round(offset))); } catch (e) { } });
     const els = notes.map((nt, k) => root.querySelector('#rhN' + k));
     const endAt = notes[notes.length - 1].ms + 900;
     loop(() => {

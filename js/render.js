@@ -120,6 +120,7 @@
     const hs = a.hatScale || 1;
     if (hat.main) head += `<g transform="translate(0 ${hatDY}) translate(200 110) scale(${hs}) translate(-200 -110)">${hat.main}</g>`;
     body += `<g transform="${tilt}">${head}</g>`;
+    body += pose.draw ? pose.draw(pose) : ''; // a few poses add something (like the 67 pose's numbers)
 
     let out = '';
     if (opts.scene !== false) out += `<g class="scene">${scene.draw(null, pfx)}</g>`;

@@ -9,38 +9,38 @@ Tiny Tailors is a dress-up web app for kids. You pick a critter, then mix and ma
 
 | Drawer | Choices |
 | --- | --- |
-| Critters | 34 animals (kitty, bunny, panda, axolotl, unicorn, dragon, red panda, cockatiel…) + 15 fur colors |
+| Critters | 36 animals (kitty, bunny, panda, axolotl, unicorn, dragon, red panda, cockatiel, flamingo, goat…) + 16 fur colors |
 | Face | 11 eye styles, 10 mouths, 5 cheek styles, 10 moods |
 | Hair | 13 styles in 20 colors |
 | Tops | 30 (hoodie, princess gown, knight armor, space suit, kimono…) |
 | Bottoms | 19 (tutu, overalls, mermaid tail, grass skirt…) |
 | Shoes | 16 (bunny slippers, roller skates, light-up kicks…) |
 | Hats | 32 (crown, witch hat, strawberry hat, space helmet…) |
-| Specs & face fun | 17 |
+| Specs & face fun | 18 (including a sleep mask in every color) |
 | Neckwear | 13 |
 | Wings & capes | 15 |
 | Things to hold | 23 |
 | Pet pals | 19 |
 | Scenes | 22 (Tailor's shop, outer space, candy land, under the sea…) |
 | Magic effects | 14 animated effects |
-| Poses | 11 |
+| Poses | 16 (including Disco, Groove, Twirl, Robot and 67) |
 
-Most clothes come in **20 colors** (plus a color mixer), a second **trim color**, and **17 fabric patterns** plus fabrics you design yourself. That adds up to more than **1,600 quindecillion** different looks.
+Most clothes come in **21 colors** (plus a color mixer), a second **trim color**, and **17 fabric patterns** plus fabrics you design yourself. That adds up to more than **1,600 quindecillion** different looks.
 
 ### Features
 - **Surprise me!** builds a random outfit with a matching color story. Lock any drawer to keep it when you shuffle.
-- **Poses & moods**: 11 poses (wave, hooray, dab, ballerina…) where sleeves and held items follow the arms, 10 one-tap moods, and a **Dance!** button with music.
+- **Poses & moods**: 16 poses (wave, hooray, dab, ballerina, disco, 67…) where sleeves and held items follow the arms, 10 one-tap moods, and a **Dance!** button with music.
 - **Two colors per item**: pick a main color and a trim color (collars, cuffs, bows, and the second color in fabric patterns), or mix any color with the color mixer.
 - **Fabric studio**: draw an 8×8 tile and it repeats across clothes. Empty squares take the clothing color, so one fabric works in every color.
 - **Stitches & unlockables**: earn stitches and spend them on 52 locked goodies in four rarity tiers (Common, Rare, Super rare, Legendary, from 40 to 335 stitches): 6 rare critters (capybara, narwhal, alpaca…), gold and cosmic colors, galaxy and glitter fabrics, gowns, wings, hats, pets, scenes, effects and poses.
-- **Style challenges with a real judge**: 32 challenges. Every item has theme tags, and each challenge is a set of rules (enough beach items? the right scene? one color head to toe? three patterns?). The judge scores each rule, gives 1 to 5 stars and tells you exactly what to add.
+- **Style challenges with a real judge**: 33 challenges. Every item has theme tags, and each challenge is a set of rules (enough beach items? the right scene? one color head to toe? three patterns?). The judge scores each rule, gives 1 to 5 stars and tells you exactly what to add.
 - **Daily challenge**: the same challenge for everyone each day, double stitches and a streak bonus.
 - **No spamming for stitches**: a challenge only pays with 3 stars or more (a score of 55+), only once a day for each challenge, and regular challenges pay at most 100 stitches a day.
 - **Daily wheel**: one free spin a day (Menu → Daily wheel) for 3–25 stitches, with a 1 in 20 chance of a 1000 stitch jackpot.
 - **Games** (the 🎮 button): sixteen mini-games starring your own critter.
   - **Copycat Closet**: memorize an outfit, then rebuild it from four choices per piece (the last round adds a color trick).
   - **Customer Rush**: critter customers ask for a look ("Ready for a camping trip!"). Dress them before the timer runs out; the style judge scores each one. Love a customer? Name them and save them to your closet.
-  - **Runway Rhythm**: pick one of 11 songs (Easy, Medium or Tricky), then tap Wave, Hooray!, Ta-da! or Jump! as the stars hit the line. Each song is built from its own star chart, so every star plays its note right on the beat.
+  - **Runway Rhythm**: pick one of 15 songs (Easy, Medium or Tricky), then tap Wave, Hooray!, Ta-da! or Jump! as the stars hit the line. Each song is built from its own star chart, so every star plays its note right on the beat. Taps are judged by when your finger touched the screen, and the game learns each device's timing.
   - **Critter Catch**: catch falling buttons, spools and stars, and dodge the scissors.
   - **Hide & Seek**: find your critter in a crowd of look-alikes. Later levels change just one piece, or just a color.
   - **Memory Match**: flip cards to match pairs of hats, pets, critters and more (12 or 16 cards).
@@ -65,7 +65,7 @@ Most clothes come in **20 colors** (plus a color mixer), a second **trim color**
   - **Tailor shop career**: run your own shop. Customers come in with a wish (and their own likes and dislikes), you dress them, and they pay tips 🪙 and ★ reputation. Spend tips on shop upgrades (style notebook, bigger rack, more drawers, dye station, speedy sewing machine, comfy chairs, window display, golden mirror, shop paint), name your shop, and read your reviews. 5-star looks hang on your wall of fame. Climb 8 ranks from Apprentice to Royal Tailor; each rank needs reputation and a pass (4 stars) on the Royal Inspector's test, and brings harder customers: color wishes 🎨, "no hats please" 🚫, rush orders ⏱️, VIPs 👑, double wishes and superstars. Six regulars (Duchess Pickles, Captain Bao, Professor Fig, Rosie Rumble, Sir Sprout and Princess Nova) each have a 4-chapter story and give a gift for your house at the end.
   - **Critter house**: decorate rooms (bedroom, living room and garden free; kitchen, playroom and star loft to unlock) with 50+ pieces of furniture, 8 wallpapers with patterns and 6 floors, then invite your saved critters to move in. Drag anything; tap to paint, flip, resize, bring to front or put away. Critters chat about furniture they love.
   - **Sticker album**: about 200 stickers on pages for critters, super happy critters, the wardrobe, games, challenges, scene secrets, the tailor career, the critter house and each monthly event. A full page pays a one-time stitch prize.
-- **Fashion show**: pick 2 to 5 saved looks and they strut the runway to a random song, camera flashes and a cheer meter.
+- **Fashion show**: pick 2 to 5 saved looks and they strut the runway to the song you pick (or a surprise one), camera flashes and a cheer meter.
 - **Group photo**: put 2 to 4 saved critters in one picture.
 - **Share codes**: every look turns into a code (and a link like `yoursite.vercel.app/#look=TT1-…`). Friends paste it to wear the exact look, custom fabrics included.
 - **QR codes**: the share window shows a QR code friends can scan with their phone camera to open the app wearing your look ("Show it full screen" puts it next to your critter, or tap **QR code** in full-screen view). Photos have an "Add a QR code" checkbox (remembered), and paper doll and coloring pages always print one under the look.
@@ -143,7 +143,7 @@ js/fabric.js               the fabric studio
 js/share.js                share codes
 js/qr.js                   QR code maker (no library) + TT.lookLink
 js/sound.js                little synth sounds and music
-js/songs.js                the 11 songs for Runway Rhythm and the fashion show
+js/songs.js                the 15 songs for Runway Rhythm and the fashion show
 js/show.js                 fashion show and group photos
 js/games.js                the games window and the first six games
 js/games2.js               ten more games (Fabric Match … Design Contest)

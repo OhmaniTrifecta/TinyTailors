@@ -37,7 +37,7 @@
     face: {
       round: 'school detective', hearts: 'beach summer party', stars: 'party rock', shades: 'beach summer rock', cateye: 'fancy',
       monocle: 'fancy detective', goggles: 'sea beach sporty', patch: 'pirate', mask: 'hero spooky', '3d': 'party', mustache: 'detective chef',
-      clown: 'party', bandaid: 'sporty adventure', rainbow: 'rainbow party', whiskers: 'spooky party', diamond: 'fancy royal', galaxygoggles: 'space'
+      clown: 'party', bandaid: 'sporty adventure', rainbow: 'rainbow party', whiskers: 'spooky party', diamond: 'fancy royal', galaxygoggles: 'space', sleepmask: 'sleepy cozy'
     },
     neck: {
       bowtie: 'fancy music', scarf: 'winter autumn cozy', pearls: 'fancy royal', medal: 'sporty hero', bandana: 'pirate adventure', tie: 'fancy school detective',
@@ -186,7 +186,8 @@
     { id: 'bee', text: 'Busy bee in the meadow', rules: [tg('bee', 2, 50, 'bee things', 'Try the bumble bee top, bee wings or bug antennae.'), sc('bee', 30, 'Buzz over to the sunny meadow.'), { type: 'someColors', families: ['yellow'], min: 2, w: 20, tip: 'Bees love yellow!' }] },
     { id: 'rainy', text: 'Splashing on a rainy day', rules: [tg('rainy', 2, 50, 'rain gear', 'Grab a raincoat, rain boots and an umbrella.'), av('beach', 20, 'Sandals will get soggy!'), dr(30)] },
     { id: 'detective', text: 'Detective on a secret case', rules: [tg('detective', 3, 55, 'detective things', 'Detectives carry a magnifying glass and wear a tie, specs or a monocle.'), dr(25), { type: 'eyes', ids: ['determined', 'dot', 'surprised'], w: 20, tip: 'Give your critter a focused look.' }] },
-    { id: 'magiccastle', text: 'Royal ball at the castle', rules: [tg('royal', 2, 40, 'royal things', 'Wear a crown or tiara and a gown or royal robe.'), sc('royal', 25, 'Head to the castle.'), tg('fancy', 3, 20, 'fancy things', 'Add fancy touches like pearls or glass slippers.'), dr()] }
+    { id: 'magiccastle', text: 'Royal ball at the castle', rules: [tg('royal', 2, 40, 'royal things', 'Wear a crown or tiara and a gown or royal robe.'), sc('royal', 25, 'Head to the castle.'), tg('fancy', 3, 20, 'fancy things', 'Add fancy touches like pearls or glass slippers.'), dr()] },
+    { id: 'dancebattle', text: 'Dance battle! Show off your best moves', rules: [{ type: 'pose', ids: ['disco', 'groove', 'twirl', 'robot', 'sixseven', 'dab', 'hooray', 'jump', 'ballerina'], w: 35, tip: 'Pick a dance move in Pose, like Disco, Groove, Twirl or Robot!' }, tg('music party', 2, 35, 'dance floor things', 'Dancers love headphones, light-up sneakers, cool shades or a party hat.'), sc('music party', 15, 'Dance on the spotlight stage or at the birthday bash.'), dr(15)] }
   ];
 
   /* ---------- the judge ---------- */
