@@ -984,7 +984,7 @@
   function sayLine(text, kind) {
     const el = $('#say'); if (!el || !text) return;
     el.textContent = text; el.className = 'say show' + (kind ? ' ' + kind : '');
-    clearTimeout(sayTimer); sayTimer = setTimeout(() => { el.className = 'say'; }, Math.min(5200, 1600 + text.length * 45));
+    clearTimeout(sayTimer); sayTimer = setTimeout(() => { el.className = 'say'; }, Math.min(3800, 1500 + text.length * 40));
     if (PR.settings.speak) Sound.say(text);
   }
   function jump(cls = 'jump') {

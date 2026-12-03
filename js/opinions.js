@@ -77,28 +77,31 @@
     if (slot === 'animal') return { kind: 'hello', line: TT.introLine(st) };
     const t = tagsOf(slot, id);
     const hate = t.find(x => op.dislikes.includes(x));
-    if (hate) return { kind: 'nope', line: pick([`Hmm… ${WORD[hate]} isn't really my thing.`, `Ehh, not my style!`, `Are you sure? I'm not a fan of ${WORD[hate]}.`, `Hmm, maybe something else?`]) };
+    if (hate) return { kind: 'nope', line: pick([`Hmm, not my thing.`, `Ehh, not my style!`, `Not a fan of ${WORD[hate]}.`, `Maybe something else?`]) };
     const love = t.find(x => op.loves.includes(x));
     const hp = TT.happiness(st, op);
-    if (hp.super && love) return { kind: 'super', line: pick(['This is the best outfit EVER!', 'I feel SO fabulous!', 'I never want to take this off!']) };
+    if (hp.super && love) return { kind: 'super', line: pick(['Best outfit EVER!', 'I feel SO fabulous!', 'I love it all!']) };
     if (love) return { kind: 'love', line: pick([`Ooh, I LOVE ${WORD[love]}!`, `Yes, yes, YES!`, `My favorite!`, `This is so me!`]) };
-    if (['top', 'bottom', 'shoes', 'neck', 'back'].includes(slot) && famOf(st, slot) === op.color && Math.random() < 0.6) return { kind: 'color', line: `Ooh, ${COLOR_WORD[op.color]} is my favorite color!` };
+    if (['top', 'bottom', 'shoes', 'neck', 'back'].includes(slot) && famOf(st, slot) === op.color && Math.random() < 0.6) return { kind: 'color', line: `Ooh, ${COLOR_WORD[op.color]}! My favorite!` };
     if (slot === 'scene' && hp.sceneLove) return { kind: 'love', line: 'I love it here!' };
     return null;
   };
+  /* keep speech short so the bubble never covers the critter: the hello says one thing,
+     and tapping the critter tells you the rest (second love, favorite color, dislike) one at a time */
   TT.introLine = function (st) {
     const a = TT.animalById(st.animal.id), op = TT.opinionOf(st.animal.id);
-    const nm = (st.name || '').trim();
-    return `Hi! I'm ${nm || 'a'} ${nm ? 'the ' : ''}${a.name.toLowerCase()}. I love ${WORD[op.loves[0]]} and ${WORD[op.loves[1]]}, and ${COLOR_WORD[op.color]} is my favorite color. I'm not a fan of ${WORD[op.dislikes[0]]}.`;
+    const nm = (st.name || '').trim().slice(0, 12);
+    return `Hi, I'm ${nm || 'a ' + a.name.toLowerCase()}! I love ${WORD[op.loves[0]]}!`;
   };
+  const factLine = op => pick([`I love ${WORD[op.loves[0]]}!`, `I love ${WORD[op.loves[1]]}!`, `I love ${COLOR_WORD[op.color]}!`, `Not a fan of ${WORD[op.dislikes[0]]}.`]);
   /* something to say when you tap the critter */
   TT.tapLine = function (st) {
     const hp = TT.happiness(st);
-    if (Math.random() < 0.35) return TT.introLine(st);
-    if (hp.super) return pick(['I love this outfit SO much!', 'Best. Outfit. Ever.', 'Hee hee, I feel fabulous!']);
-    if (hp.dislikes) return pick([`Can we change the ${hp.dislikedNames[0].toLowerCase()}?`, `The ${hp.dislikedNames[0].toLowerCase()} isn't really me…`]);
-    if (hp.loves) return pick([`I love my ${hp.lovedNames[0].toLowerCase()}!`, 'Hee hee! That tickles!', 'Wheee!', 'Let\'s go somewhere fun!']);
+    if (Math.random() < 0.4) return factLine(TT.opinionOf(st.animal.id));
+    if (hp.super) return pick(['I love this outfit!', 'Best. Outfit. Ever.', 'I feel fabulous!']);
+    if (hp.dislikes) return pick([`Change the ${hp.dislikedNames[0].toLowerCase()}?`, `Not the ${hp.dislikedNames[0].toLowerCase()}…`]);
+    if (hp.loves) return pick([`I love my ${hp.lovedNames[0].toLowerCase()}!`, 'Hee hee! That tickles!', 'Wheee!', 'Let\'s go play!']);
     const op = TT.opinionOf(st.animal.id);
-    return pick(['Hee hee! That tickles!', `Got any ${WORD[op.loves[0]]}?`, 'Boop!', 'Wheee!', `Ooh, something ${COLOR_WORD[op.color]} would be nice!`]);
+    return pick(['Hee hee! That tickles!', `Got any ${WORD[op.loves[0]]}?`, 'Boop!', 'Wheee!', `Something ${COLOR_WORD[op.color]}?`]);
   };
 })(window.TT);

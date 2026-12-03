@@ -117,9 +117,29 @@
     pumpkin(330, 414, 1.4) + pumpkin(370, 446, 0.9, '#ffc38a', false) + pumpkin(36, 440, 1, '#ffb36b', false) +
     leaf(120, 420, 20, '#ff9f5a') + leaf(260, 446, -30, '#ffcf5a') + leaf(200, 452, 60, '#ff7d6b')));
 
+  /* ---------------- players' ideas (not event items) ----------------
+     Free items from approved suggestions. They live here only because new items must be pushed after
+     everything above (share codes store positions). Add next month's event items BELOW this block. */
+  // #14 Jester outfit (Dec 2026): a harlequin tunic and a three-point hat with bells
+  TT.TOPS.push(I('jester', 'Jester tunic', c => {
+    let hem = '';
+    for (let i = 0; i < 8; i++) { const x = 128 + i * 18; hem += P(`M${x},336 L${x + 9},370 L${x + 18},336Z`, i % 2 ? c.dark : c.fill, 3); }
+    for (let i = 0; i < 8; i++) hem += C(137 + i * 18, 372, 4.5, GOLD, 2.5);
+    const dia = (x, y) => P(`M${x},${y - 17} L${x + 15},${y} L${x},${y + 17} L${x - 15},${y}Z`, c.dark, 2.5);
+    return T.longSl(c.fill, c.dark) + hem + T.body(346, c.fill) +
+      dia(152, 286) + dia(200, 286) + dia(248, 286) + dia(176, 322) + dia(224, 322) +
+      P('M156,244 L168,272 L184,252 L200,280 L216,252 L232,272 L244,244 Q200,258 156,244Z', c.dark) +
+      C(168, 274, 5, GOLD, 2.5) + C(200, 282, 5, GOLD, 2.5) + C(232, 274, 5, GOLD, 2.5);
+  }));
+  TT.HATS.push(I('jesterhat', 'Jester hat', c => SYM(P('M196,100 Q160,30 104,52 Q86,60 92,84 Q120,64 150,76 Q166,86 168,104Z', c.fill)) +
+    P('M176,102 Q182,46 200,20 Q218,46 224,102Z', c.dark) + R(138, 90, 124, 24, 12, c.light, 4) +
+    SYM(C(92, 86, 9.5, GOLD, 3) + C(89, 83, 2.5, '#fffdf9', 0)) + C(200, 18, 9.5, GOLD, 3) + C(197, 15, 2.5, '#fffdf9', 0) +
+    [156, 178, 200, 222, 244].map((x, i) => P(`M${x},94 l6,8 l-6,8 l-6,-8z`, i % 2 ? c.fill : c.dark, 2)).join('')));
+
   /* ---------------- theme tags for event items ---------------- */
   Object.assign(TT.TAGS.hat, { pumpkinhat: 'spooky autumn party halloween', leafcrown: 'autumn nature harvest fairy' });
-  Object.assign(TT.TAGS.top, { mummy: 'spooky halloween', chunkyknit: 'cozy autumn winter harvest' });
+  Object.assign(TT.TAGS.top, { mummy: 'spooky halloween', chunkyknit: 'cozy autumn winter harvest', jester: 'party royal music' });
+  Object.assign(TT.TAGS.hat, { jesterhat: 'party royal music' });
   Object.assign(TT.TAGS.back, { vampcape: 'spooky fancy halloween' });
   Object.assign(TT.TAGS.neck, { blanketscarf: 'cozy autumn winter harvest' });
   Object.assign(TT.TAGS.hold, { candybucket: 'spooky party food halloween', applepie: 'food chef autumn harvest' });

@@ -995,15 +995,15 @@ body.gaming { overflow: hidden; }
 .event-ribbon:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 @media (max-width: 560px) { .event-ribbon .txt { display: none; } .event-ribbon { padding: 3px 6px; } }
 .stage { position: relative; }
-.say { position: absolute; left: 50%; top: 46px; z-index: 4; width: max-content; max-width: min(86%, 340px); transform: translate(-50%, 8px) scale(.9); opacity: 0; pointer-events: none;
-  background: #fffdf9; border: 3px solid var(--ink); border-radius: 18px; padding: 7px 14px; font: 800 16px/1.25 var(--display); text-align: center; box-shadow: 0 4px 0 var(--ink);
+.say { position: absolute; left: 50%; top: 46px; z-index: 4; width: max-content; max-width: min(70%, 260px); transform: translate(-50%, 8px) scale(.9); opacity: 0; pointer-events: none;
+  background: #fffdf9; border: 3px solid var(--ink); border-radius: 18px; padding: 6px 12px; font: 800 15px/1.2 var(--display); text-align: center; box-shadow: 0 4px 0 var(--ink);
   transition: opacity .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .say::after { content: ''; position: absolute; left: 50%; bottom: -13px; margin-left: -9px; border: 9px solid transparent; border-top-color: var(--ink); border-bottom: 0; }
 .say.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 .say.love, .say.super { background: #ffe9f1; color: var(--berry-deep); }
 .say.nope { background: #f1ecf7; color: var(--ink-soft); }
 .say.color { background: #fff6d6; }
-@media (max-width: 560px) { .say { font-size: 14px; top: 38px; padding: 6px 10px; } }
+@media (max-width: 560px) { .say { font-size: 13px; top: 38px; padding: 5px 9px; max-width: 64%; border-width: 2.5px; } }
 .critter.jump { animation: cjump .6s cubic-bezier(.3, 1.4, .5, 1); }
 .critter.wiggle { animation: cwiggle .55s ease-in-out; }
 @keyframes cjump { 0% { transform: scale(1.06, .94); } 35% { transform: translateY(-34px) scale(.96, 1.05); } 65% { transform: translateY(0) scale(1.05, .95); } 100% { transform: none; } }
