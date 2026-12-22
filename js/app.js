@@ -11,13 +11,14 @@
 
   /* ---------------- state ---------------- */
   const DEFAULT = {
-    animal: { id: 'cat', color: 'natural' }, eyes: { id: 'sparkle' }, mouth: { id: 'cat' }, blush: { id: 'rosy' },
-    hair: { id: null, color: 'cocoa' },
-    top: { id: 'sailor', color: 'cloud', color2: null, pattern: 'solid' }, bottom: { id: 'pleated', color: 'bubblegum', color2: null, pattern: 'gingham' },
-    shoes: { id: 'maryjanes', color: 'strawberry', color2: null }, hat: { id: 'beret', color: 'strawberry', color2: null, pattern: 'solid' },
-    face: { id: null, color: 'lavender', color2: null }, neck: { id: null, color: 'butter', color2: null, pattern: 'solid' },
-    back: { id: null, color: 'lavender', color2: null, pattern: 'solid' }, hold: { id: 'balloon', color: 'mint', color2: null },
-    pet: { id: 'chick', color: 'bubblegum' }, scene: { id: 'tailor' }, fx: { id: 'sparkles' }, pose: { id: 'wave' },
+    // the free starter: just the cockatiel (everything else is bought with stitches, see TT.STARTER in progress.js)
+    animal: { id: 'cockatiel', color: 'natural' }, eyes: { id: TT.EYES[0].id }, mouth: { id: TT.MOUTHS[0].id }, blush: { id: null },
+    hair: { id: null, color: TT.COLORS[0].id },
+    top: { id: null, color: TT.COLORS[0].id, color2: null, pattern: 'solid' }, bottom: { id: null, color: TT.COLORS[0].id, color2: null, pattern: 'solid' },
+    shoes: { id: null, color: TT.COLORS[0].id, color2: null }, hat: { id: null, color: TT.COLORS[0].id, color2: null, pattern: 'solid' },
+    face: { id: null, color: TT.COLORS[0].id, color2: null }, neck: { id: null, color: TT.COLORS[0].id, color2: null, pattern: 'solid' },
+    back: { id: null, color: TT.COLORS[0].id, color2: null, pattern: 'solid' }, hold: { id: null, color: TT.COLORS[0].id, color2: null },
+    pet: { id: null, color: TT.COLORS[0].id }, scene: { id: 'tailor' }, fx: { id: null }, pose: { id: 'stand' },
     petPos: null, name: 'Mochi'
   };
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -121,6 +122,7 @@
       aria-pressed="${cur === p.id}" aria-label="${p.name}${locked ? `, locked, ${p.locked} stitches` : ''}" title="${p.name}${locked ? ` · ${p.locked} stitches` : ''}">${locked ? '<i class="sw-lock">🔒</i>' : ''}</button>`;
   }
   function mixer(slot, which) {
+    if (TT.isLocked('tool', TT.MIXER)) return `<button class="swatch mixer is-locked" type="button" data-act="buymixer" title="Color mixer · ${TT.MIXER.locked} stitches" aria-label="Color mixer, locked, ${TT.MIXER.locked} stitches"><span aria-hidden="true">+</span><i class="sw-lock">🔒</i></button>`;
     const e = state[slot]; const cur = which === 'color2' ? e.color2 : e.color;
     const isCustom = TT.isHex(cur);
     return `<label class="swatch mixer${isCustom ? ' has-color' : ''}" style="${isCustom ? `background:${cur}` : ''}" title="Mix your own color" aria-pressed="${isCustom}">
@@ -248,11 +250,13 @@
       if (slot === 'pose') continue;
       if (respectLocks && locks.has(slot)) continue;
       const e = s[slot] || (s[slot] = {});
-      e.id = (S.none && !chance(ODDS[slot] ?? 0.7)) ? null : pick(owned(slot, S.items)).id;
+      const own = owned(slot, S.items);
+      if (own.length) e.id = (S.none && !chance(ODDS[slot] ?? 0.7)) ? null : pick(own).id;
+      else if (S.none) e.id = null;
       if (slot === 'animal') e.color = chance(0.65) ? 'natural' : pick(TT.FUR.filter(f => !TT.isLocked('fur', f))).id;
       else if (S.palette) e.color = chance(0.7) ? pick(story) : pick(colors).id;
       if (S.trim) e.color2 = chance(0.3) ? pick(story) : null;
-      if (S.patterns) e.pattern = chance(0.4) ? pick(pats).id : 'solid';
+      if (S.patterns) e.pattern = pats.length && chance(0.4) ? pick(pats).id : 'solid';
     }
     const longTop = ['gown', 'sundress', 'wizard', 'starlight', 'royalrobe'].includes(s.top.id);
     if (longTop && !(respectLocks && locks.has('bottom')) && chance(0.7)) s.bottom.id = chance(0.5) ? null : 'leggings';
@@ -931,6 +935,12 @@
     if (r.ok) {
       codeMisses = 0; input.value = '';
       msg.className = 'secret-msg good';
+      if (r.reset) {
+        msg.className = 'secret-msg bad';
+        msg.innerHTML = `<b>Start over?</b> This erases all stitches, unlocks, saved looks and progress on this device. <button class="btn" type="button" id="secretReset">Yes, erase everything</button>`;
+        $('#secretReset').onclick = () => { TT.wipeGame(); location.reload(); };
+        return;
+      }
       if (r.all) {
         msg.innerHTML = `<b>Wow!</b> Everything is unlocked: ${r.count} special items!`;
         renderDrawer(); renderTabs(); Sound.cheer(); celebrate('glitter');
@@ -1092,7 +1102,7 @@
     if (TT.albumTrackLook) TT.albumTrackLook(state);
     if (!store.get('tinytailors.welcomed', false)) {
       store.set('tinytailors.welcomed', true);
-      setTimeout(() => toast(`You have ${PR.stitches} stitches to start. Save up for 🔒 goodies!`), 900);
+      setTimeout(() => toast(`Meet your cockatiel! Play games 🎮 to earn stitches: a perfect game pays 100.`), 900);
     }
   }
 
@@ -1138,8 +1148,12 @@
         const it = val ? TT.itemOf(slot, val) : null;
         if (it && lockedItem(slot, it)) return askUnlock(kindOf(slot), it, () => applyItem(slot, val), TT.thumb(slot, it, state));
         applyItem(slot, val);
+      } else if (act === 'buymixer') {
+        return askUnlock('tool', TT.MIXER, () => { renderDrawer(); toast('Color mixer unlocked: tap + to mix any color!'); }, `<div class="big-swatch" style="background:conic-gradient(#ff9ec0,#ffd36e,#9be3b4,#8ec9ff,#c8a8ff,#ff9ec0)"></div>`);
       } else if (act === 'mood') {
         const m = TT.MOODS.find(x => x.id === val);
+        const need = [['eyes', m.eyes], ['mouth', m.mouth], ['blush', m.blush]].map(([sl, id]) => id && TT.itemOf(sl, id) && TT.isLocked(sl, TT.itemOf(sl, id)) ? TT.itemOf(sl, id) : null).filter(Boolean);
+        if (need.length) { Sound.undo(); toast(`${m.name} needs: ${need.map(it => it.name).join(', ')}. Unlock ${need.length > 1 ? 'them' : 'it'} first!`); return; }
         state.eyes.id = m.eyes; state.mouth.id = m.mouth; state.blush.id = m.blush;
         if (PR.settings.speak) Sound.say(m.name);
         Sound.pop(); commit();
@@ -1206,7 +1220,7 @@
         <p class="modal-sub">Spend stitches on anything with a 🔒. You've unlocked ${u.got} of ${u.total}.</p>
         <div class="tiers"><span class="rarity r-common">Common · under 80</span><span class="rarity r-rare">Rare · 80+</span><span class="rarity r-super">Super rare · 150+</span><span class="rarity r-legend">Legendary · 220+</span></div>
         <ul class="earn-list"><li><b>Daily challenge</b> 6 stitches a star when you get 3 stars or more, plus a streak bonus</li><li><b>Any challenge</b> 3 stitches a star when you get 3 stars or more, up to ${TT.DAILY_CAP} a day (${TT.challengeCapLeft()} left today)</li>
-        <li><b>Games</b> up to 24 for 5 stars, no daily limit. Playing the same game again pays a bit less each time (down to 1), so mix it up!</li>
+        <li><b>Games</b>: a perfect 5-star game pays <b>100</b>, every time! Fewer stars pay less, and a bit less each replay that day.</li>
         <li><b>Fashion show</b> 8 stitches, twice a day</li><li><b>Photos</b> 3 for your first photo and 3 for your first group photo each day</li><li><b>Sharing a look</b> 2 a day</li><li><b>Daily wheel</b> one free spin a day (Menu → Daily wheel), with a 1000 stitch jackpot</li></ul>
         <div class="wallet-btns">${TT.dailyWheelReady() ? '<button class="btn-big" type="button" data-dailywheel>★ Spin the daily wheel</button>' : ''}<button class="${TT.dailyWheelReady() ? 'btn-soft' : 'btn-big'}" type="button" data-gochallenge>Earn stitches now</button></div>`);
     });

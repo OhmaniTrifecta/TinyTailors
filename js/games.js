@@ -106,7 +106,7 @@
       memory: TT.svg(R(10, 14, 38, 54, 8, '#ff9ec0', 4) + TT.heart(29, 44, 11, '#fff', 2.5) + R(52, 30, 38, 54, 8, '#fffdf9', 4) + TT.star(71, 57, 12, '#ffe17a', 3), '0 0 100 100')
     };
     body().innerHTML = `<div class="g-hub">
-      <p class="g-intro">Play with <b>${esc(me.name || 'your critter')}</b>! Every game pays up to 24 stitches. Playing the same one again pays a little less, so mix it up!</p>
+      <p class="g-intro">Play with <b>${esc(me.name || 'your critter')}</b>! A perfect 5-star game pays <b>100 stitches</b>, every time!</p>
       <div class="g-cards">${GAMES.map(g => `<button class="g-card" type="button" data-game="${g.id}" style="--card:${g.color}">
         <span class="g-art g-art-${g.id}">${art[g.id] || (g.art ? g.art(me) : '')}</span>
         <span class="g-name">${g.name}</span><span class="g-blurb">${g.blurb}</span>

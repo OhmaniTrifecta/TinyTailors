@@ -57,9 +57,15 @@ Rules:
 - Audience: kids 8–12, mostly on iPhone/iPad. Always check new UI at iPhone 13, iPad Mini and desktop sizes
   (Playwright, `devices['iPhone 13']`), and make sure nothing runs off the screen.
 - Economy (keep these rules unless Adolph changes them):
+  - EVERYTHING costs stitches (Dec 22 2026). Free starter only: cockatiel, natural fur, first eyes/mouth/color, solid fabric,
+    Tailor shop scene, Stand pose (`TT.STARTER`). Items without a set price get `TT.BASE_PRICE[kind]` (progress.js `TT.applyPrices`,
+    run again at the end of events.js). The color mixer is a 120-stitch buy (`TT.MIXER`). New players start with 0 stitches.
+  - Bumping `ECONOMY` in progress.js wipes every player's progress once (`TT.wipeGame`, keeps settings). It is 2.
+  - Secret codes: 10 × 100 stitches, one unlock-everything code, one reset code (asks "are you sure?", then `TT.wipeGame`).
+  - A perfect 5-star game pays 100 stitches every time (`TT.PERFECT_GAME`); 1–4 stars use the formula below.
   - Style challenges: 3 stitches a star with 3+ stars, only for improvements, 100/day cap. Daily challenge pays double
     plus a streak bonus. Fashion show 8, twice a day. Photos/save/share are small once-a-day bonuses.
-  - Games (no daily cap): reward = max(1, round(base × 0.7^n)), base by stars 4/8/14/20/24, n = times that same game
+  - Games (no daily cap), 1–4 stars: reward = max(1, round(base × 0.7^n)), base by stars 4/8/14/20, n = times that same game
     already paid today. See `TT.rewardGame` in `js/progress.js`.
   - Daily wheel (`TT.DAILY_WHEEL` in `js/progress.js`): one free spin a day, 20 equal spaces of 3–25 stitches plus a
     1000-stitch jackpot (exactly 1 in 20 = 5%). Doesn't count toward the challenge cap. Menu → Daily wheel; a gold dot on the wallet when ready.
@@ -75,7 +81,7 @@ Rules:
   `event: '<id>'`, a `locked` price and an `evColor`, its scene, theme tags (include the event tag), 3 challenges in
   `TT.EVENT_CHALLENGES` (each with a `prize` item), then set `ready: true`, `scene` and `items`. Optional: photo booth
   stickers/frame and house furniture with `event: '<id>'`. Do it before the 1st of that month. Event items can only be won
-  or bought during their month; owned ones stay forever. Event scenes are free.
+  or bought during their month; owned ones stay forever. Event scenes cost stitches too (Dec 2026).
 - Stitches from the new systems (keep unless Adolph changes them): event challenges pay like regular challenges (same cap)
   and a first 4+ star result wins that challenge's prize item. Album pages pay a one-time prize (30–60). Shop days pay through
   `TT.rewardGame('career', stars)`; rank-ups pay 15 + 5 × rank once; finishing a regular's story pays 15 once. Tips 🪙 are the

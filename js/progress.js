@@ -3,13 +3,43 @@
 (function (TT) {
   const KEY = 'tinytailors.progress';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } };
-  const fresh = () => ({ stitches: 40, unlocked: [], daily: { date: '', best: 0 }, streak: 0, lastDaily: '', best: {}, perDay: {}, favs: [], fabrics: [], seen: {},
+  /* ECONOMY: bump this to wipe every player's progress once (Dec 2026: everything costs stitches, start with only the cockatiel).
+     wipeGame() erases stitches, unlocks, used codes, closet, house, shop and games; it keeps sound/text settings. */
+  const ECONOMY = 2;
+  TT.wipeGame = function () {
+    let settings = null; try { settings = (JSON.parse(localStorage.getItem(KEY)) || {}).settings || null; } catch (e) { }
+    try {
+      Object.keys(localStorage).filter(k => (k.startsWith('tinytailors.') || k.startsWith('tt-')) && k !== 'tinytailors.welcomed' && k !== 'tt-rh-offset')
+        .forEach(k => localStorage.removeItem(k));
+      localStorage.setItem(KEY, JSON.stringify({ economy: ECONOMY, settings }));
+    } catch (e) { }
+  };
+  { const old = load(); if (old && old.economy !== ECONOMY) TT.wipeGame(); }
+  const fresh = () => ({ economy: ECONOMY, stitches: 0, unlocked: [], daily: { date: '', best: 0 }, streak: 0, lastDaily: '', best: {}, perDay: {}, favs: [], fabrics: [], seen: {},
     settings: { sound: true, speak: false, calm: false, big: false } });
   const P = Object.assign(fresh(), load() || {});
   P.settings = Object.assign(fresh().settings, P.settings || {});
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { } };
   TT.progress = P;
   TT.saveProgress = save;
+
+  /* ---------- prices: everything costs stitches ----------
+     Only the starter set is free: the cockatiel, its natural feathers, the first eyes and mouth, the first color,
+     plain (solid) fabric, the Tailor shop scene and the Stand pose. Items that already had a price keep it. */
+  TT.STARTER = { animal: ['cockatiel'], eyes: [TT.EYES[0].id], mouth: [TT.MOUTHS[0].id], color: [TT.COLORS[0].id], fur: ['natural'],
+    pattern: ['solid'], scene: ['tailor'], pose: ['stand'] };
+  TT.BASE_PRICE = { animal: 150, eyes: 20, mouth: 20, blush: 15, hair: 30, top: 40, bottom: 35, shoes: 30, hat: 30, face: 25, neck: 25,
+    back: 50, hold: 30, pet: 60, scene: 50, fx: 40, pose: 25, color: 15, fur: 30, pattern: 25 };
+  TT.applyPrices = function () {
+    const lists = Object.assign({}, ...Object.entries(TT.SLOTS).map(([k, S]) => ({ [k]: S.items })), { color: TT.COLORS, fur: TT.FUR, pattern: TT.PATTERNS });
+    for (const [kind, list] of Object.entries(lists)) list.forEach(it => {
+      if ((TT.STARTER[kind] || []).includes(it.id)) delete it.locked;
+      else if (!it.locked && TT.BASE_PRICE[kind]) it.locked = TT.BASE_PRICE[kind];
+    });
+  };
+  TT.applyPrices(); // run again at the end of events.js, which adds the monthly items
+  // mixing your own colors is a one-time buy
+  TT.MIXER = { id: 'mixer', name: 'Color mixer', locked: 120 };
 
   /* ---------- unlocks ---------- */
   const key = (kind, id) => `${kind}:${id}`;
@@ -93,7 +123,7 @@
   };
   /* ---------- the game stitch formula ----------
      reward = max(1, round(base × DECAY^n))
-       base = how well you did (by stars: 2, 4, 7, 10, 12)
+       base = how well you did (by stars: 4, 8, 14, 20; a perfect 5-star game pays a flat 100, see rewardGame)
        n    = how many times this same game already paid today (resets at midnight)
      No daily limit on games: a new game pays full, replaying the same one pays less each time,
      bottoming out at 1 stitch. (Challenges, fashion shows and photos keep their own daily rules.) */
@@ -153,24 +183,32 @@
   TT.dailyDone = () => P.daily.date === TT.todayKey();
 
   /* mini-games: base by stars, same formula */
-  TT.rewardGame = (id, stars) => TT.rewardEvent('game:' + id, TT.GAME_BASE[Math.max(0, Math.min(5, stars))]);
-  TT.gameNext = id => TT.rewardFor('game:' + id, TT.GAME_BASE[5]);
+  /* a perfect game (5 stars) always pays PERFECT_GAME, every time; 1-4 stars use the formula above */
+  TT.PERFECT_GAME = 100;
+  TT.rewardGame = function (id, stars) {
+    if (stars < 5) return TT.rewardEvent('game:' + id, TT.GAME_BASE[Math.max(0, Math.min(5, stars))]);
+    const day = TT.todayKey(), ev = 'game:' + id;
+    P.perDay[`${day}:ev:${ev}`] = TT.timesPaid(ev) + 1; P.stitches += TT.PERFECT_GAME; save();
+    return { earned: TT.PERFECT_GAME, times: TT.timesPaid(ev) };
+  };
+  TT.gameNext = id => TT.PERFECT_GAME;
 
   /* ---------- secret codes ----------
      Only scrambled (SHA-256) versions of the codes live here, so reading this file doesn't reveal them.
      Each code works once per device; redeemed codes are remembered in progress.codes. */
   const CODES = {
-    'fbac01d514051220f0bba9851b896beadbc35d000e2bba534b6e0b3a13fc6905': { stitches: 100 },
+    '95c44aaa7059e6751ecdea43c08fd199863f03f5a9566a946c22e93fb6e12faa': { stitches: 100 },
+    '39f94fce9252edfc4202449fe4cc4f8b1b4d4ca6738be17f7d779898f7761722': { stitches: 100 },
+    '7eef12ae132cf351b92ac312965b578651922c841c0d56f3f637cbdce44ec708': { stitches: 100 },
     'a51a6c4012471ff411c5c35158020c874a5894a02d2bb09c454bc466d65ec6e8': { stitches: 100 },
-    '8ba8444113bda17ffd81ea17ebb174cab8e990ae007890f992ec65e57a387da6': { stitches: 100 },
-    'fa218879821a2eab19409d1791dc01b115af3256d9b7cacf1844a04e0d9ad9be': { stitches: 100 },
-    'cff6f88510d5148db3a982c254f54374b260f4a38a98450c3779d69156c14f74': { stitches: 100 },
-    '2aed3508c7b22a7c547d286750feeca81bbe542a3b1554b468e313e8ffaf78a0': { stitches: 100 },
-    '664bb195ce3b655ceac3b28d70d8e3b16052d69e5c99bea75bebddbd7dc95898': { stitches: 100 },
     'ce448ef1dff0ecc0fc1780c64174659f0835244df6d7fa6093bc91216a58aeec': { stitches: 100 },
-    'd44af9ff23da940c2a92d496439698e7e2826a548928e8967b75b6f9d76a6aaa': { stitches: 100 },
-    'e0d4060201318b8598e0ae6ec4b5864307ba79b9678760f38d81bd18f678b017': { stitches: 100 },
-    '2b5905ff86cae665e2e7a4b332580309465407279eae46dde8bd68c4cc584c65': { all: true }
+    'c26c6b560afba8fb456b2c0a8ad1f2766547110d00a57dc9bc5d5482aa55d0ec': { stitches: 100 },
+    'bd6f451a54ac7f935db7e0f8029909cf30310ca024e84633bcb9225aa7be363f': { stitches: 100 },
+    '3d2834e553bb1c472d6f6eb0e9cd42b3668bc1759828715da88b424a17155c1b': { stitches: 100 },
+    'ac654570f720515a97b4dd53faf6e2a7231c0ad066896ea2bee82c7b76360a81': { stitches: 100 },
+    '3bd7168c21456648d32b2743c38669e66f673d7b492aeb76fe0143e184a37468': { stitches: 100 },
+    '9b864b4964786b451603d5fbe81c1c7ff2992fac8c98dbb04be863e435af148d': { all: true },
+    '992173bbf0f7d5f042bfbc1bf69ca47c578d55ff6476f3824c93ac972ae1d833': { reset: true }
   };
   // tiny SHA-256 (works everywhere, even where crypto.subtle isn't available)
   function sha256(str) {
@@ -204,7 +242,7 @@
     let n = 0;
     const visit = (kind, list) => list.forEach(o => { if (o.locked && TT.isLocked(kind, o)) { P.unlocked.push(key(kind, o.id)); n++; } });
     for (const [slot, S] of Object.entries(TT.SLOTS)) visit(slot === 'animal' ? 'animal' : slot, S.items);
-    visit('color', TT.COLORS); visit('fur', TT.FUR); visit('pattern', TT.PATTERNS);
+    visit('color', TT.COLORS); visit('fur', TT.FUR); visit('pattern', TT.PATTERNS); visit('tool', [TT.MIXER]);
     save();
     return n;
   };
@@ -215,6 +253,7 @@
     const h = sha256('tinytailors-secret:' + word);
     const prize = CODES[h];
     if (!prize) return { error: 'bad' };
+    if (prize.reset) return { ok: true, reset: true }; // the app asks "are you sure?" and then calls TT.wipeGame()
     P.codes = P.codes || [];
     if (P.codes.includes(h)) return { error: 'used' };
     P.codes.push(h);

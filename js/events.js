@@ -259,4 +259,5 @@
     return TT.thumb(slot, it, s2);
   };
   TT.eventItems = ev => (ev.items || []).map(([slot, id]) => ({ slot, item: TT.itemOf(slot, id) })).filter(x => x.item);
+  TT.applyPrices(); // event items and scenes cost stitches too (prizes can still be won free)
 })(window.TT);
