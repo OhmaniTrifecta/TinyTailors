@@ -468,18 +468,36 @@
      7. Sewing Machine — keep your finger on the needle as it sews the pattern.
      ====================================================================== */
   const SEW_PATHS = [
-    { name: 'Wavy hem', d: 'M40,160 C90,80 130,80 170,160 S250,240 290,160 S350,100 370,150', secs: 9 },
-    { name: 'Heart patch', d: 'M200,250 C120,195 70,150 95,105 C120,62 180,70 200,118 C220,70 280,62 305,105 C330,150 280,195 200,250', secs: 9 },
-    { name: 'Zigzag trim', d: 'M40,90 L95,210 L150,90 L205,210 L260,90 L315,210 L365,110', secs: 8 }
+    { name: 'Wavy hem', d: 'M40,160 C90,80 130,80 170,160 S250,240 290,160 S350,100 370,150' },
+    { name: 'Heart patch', d: 'M200,250 C120,195 70,150 95,105 C120,62 180,70 200,118 C220,70 280,62 305,105 C330,150 280,195 200,250' },
+    { name: 'Zigzag trim', d: 'M40,90 L95,210 L150,90 L205,210 L260,90 L315,210 L365,110' },
+    { name: 'Scallop edge', d: 'M35,175 q27,-60 55,0 q27,-60 55,0 q27,-60 55,0 q27,-60 55,0 q27,-60 55,0 q27,-60 55,0' },
+    { name: 'Loop-de-loops', d: 'M30,200 C80,200 90,90 140,110 C190,130 150,210 120,180 C90,150 170,90 230,120 C290,150 250,220 220,190 C190,160 280,110 370,140' },
+    { name: 'Star patch', d: 'M200,40 L229,118 L312,122 L248,173 L269,253 L200,208 L131,253 L152,173 L88,122 L171,118 L200,40' },
+    { name: 'Snail spiral', d: 'M359,152 L357,164 L354,176 L348,188 L342,199 L333,209 L324,219 L313,227 L301,235 L288,242 L274,247 L260,252 L245,255 L230,257 L215,258 L200,258 L185,257 L171,254 L157,251 L143,246 L131,240 L120,234 L109,227 L100,219 L92,210 L85,201 L80,192 L76,182 L73,172 L72,162 L73,152 L75,142 L78,133 L82,124 L88,115 L94,107 L102,99 L111,93 L121,87 L131,82 L142,77 L153,74 L165,71 L176,70 L188,69 L200,70 L212,71 L223,73 L233,76 L243,80 L253,84 L262,89 L269,95 L276,101 L282,108 L287,115 L291,122 L294,129 L295,137 L296,145 L295,152 L294,159 L291,166 L287,173 L283,179 L278,185 L272,191 L265,195 L258,200 L250,203 L242,206 L234,208 L225,210 L217,211 L208,211 L200,211 L192,210 L184,208 L177,205 L170,203 L163,199 L157,196 L152,191 L148,187 L144,182 L141,177 L138,172 L137,167 L136,162 L136,157 L137,152 L138,147 L140,143 L143,138 L146,134 L150,131 L154,127 L159,124 L163,122 L169,120 L174,118 L179,117 L184,117 L190,116 L195,117 L200,117 L205,118 L209,119 L214,121 L217,123 L221,125 L224,128 L226,130 L229,133 L230,136 L232,139 L232,141 L233,144 L232,147 L232,150 L231,152' },
+    { name: 'Square pocket', d: 'M70,60 L330,60 L330,240 L70,240 L70,70' },
+    { name: 'Lightning bolt', d: 'M235,30 L150,150 L215,150 L160,275' },
+    { name: 'Mountain range', d: 'M30,240 L100,90 L160,200 L220,60 L290,210 L340,120 L375,240' },
+    { name: 'Fluffy cloud', d: 'M90,215 C40,215 40,145 95,145 C95,85 175,75 190,120 C215,65 300,75 295,135 C350,130 360,215 310,215 L95,215' },
+    { name: 'Infinity loop', d: 'M200,150 C250,60 360,60 360,150 C360,240 250,240 200,150 C150,60 40,60 40,150 C40,240 150,240 200,150' },
+    { name: 'Round button', d: 'M200,45 a105,105 0 1,1 -0.1,0' },
+    { name: 'Flower patch', d: 'M200,34 L203,34 L206,36 L209,38 L212,41 L214,44 L216,49 L218,54 L220,59 L221,65 L222,71 L222,77 L222,84 L222,90 L222,96 L221,102 L220,107 L219,112 L218,117 L217,121 L216,124 L215,127 L215,129 L215,130 L215,131 L216,131 L217,131 L219,130 L222,128 L224,126 L228,124 L232,122 L236,119 L241,117 L247,114 L252,112 L258,110 L264,108 L270,106 L276,105 L282,104 L288,104 L293,105 L298,105 L302,107 L306,108 L309,110 L311,113 L312,116 L313,119 L312,122 L311,125 L309,129 L307,132 L303,136 L299,139 L294,142 L289,145 L284,148 L278,150 L272,152 L266,154 L260,155 L254,156 L249,157 L244,158 L239,158 L235,158 L231,159 L229,159 L227,159 L225,159 L225,160 L225,161 L226,162 L227,163 L229,165 L232,167 L235,170 L239,173 L242,176 L246,180 L250,185 L254,189 L258,194 L262,199 L265,205 L268,210 L271,216 L273,221 L274,226 L275,231 L275,235 L274,239 L273,242 L272,245 L269,247 L267,249 L263,250 L260,250 L256,249 L252,247 L247,245 L243,242 L239,239 L234,235 L230,230 L226,226 L222,220 L219,215 L216,210 L213,205 L210,200 L208,195 L206,191 L205,187 L203,184 L202,181 L201,180 L201,178 L200,178 L199,178 L199,180 L198,181 L197,184 L195,187 L194,191 L192,195 L190,200 L187,205 L184,210 L181,215 L178,220 L174,226 L170,230 L166,235 L161,239 L157,242 L153,245 L148,247 L144,249 L140,250 L137,250 L133,249 L131,247 L128,245 L127,242 L126,239 L125,235 L125,231 L126,226 L127,221 L129,216 L132,210 L135,205 L138,199 L142,194 L146,189 L150,185 L154,180 L158,177 L161,173 L165,170 L168,167 L171,165 L173,163 L174,162 L175,161 L175,160 L175,159 L173,159 L171,159 L169,159 L165,158 L161,158 L156,158 L151,157 L146,156 L140,155 L134,154 L128,152 L122,150 L116,148 L111,145 L106,142 L101,139 L97,136 L93,132 L91,129 L89,125 L88,122 L87,119 L88,116 L89,113 L91,110 L94,108 L98,107 L102,105 L107,105 L112,104 L118,105 L124,105 L130,106 L136,108 L142,110 L148,112 L153,114 L159,117 L164,119 L168,122 L172,124 L176,126 L178,128 L181,130 L183,131 L184,131 L185,131 L185,130 L185,129 L185,127 L184,124 L183,121 L182,117 L181,112 L180,107 L179,102 L178,96 L178,90 L178,84 L178,77 L178,71 L179,65 L180,59 L182,54 L184,49 L186,44 L188,41 L191,38 L194,36 L197,34 L200,34' },
+    { name: 'Wiggly snake', d: 'M320,45 C200,20 80,60 120,130 C160,200 300,120 300,210 C300,280 150,270 80,250' },
+    { name: 'Big bow', d: 'M200,150 C140,60 50,80 70,150 C90,220 160,210 200,150 C240,90 310,80 330,150 C350,220 260,240 200,150' },
+    { name: 'Rainbow arch', d: 'M50,265 C50,40 350,40 350,265' },
+    { name: 'Staircase', d: 'M40,255 L40,205 L110,205 L110,155 L180,155 L180,105 L250,105 L250,55 L360,55' }
   ];
+  const SEW_FABRICS = [['gingham', '#ffd1e0'], ['dots', '#d7f3e6'], ['stripes', '#e6dcff'], ['gingham', '#d5ecff'], ['dots', '#fff0c2'], ['plaid', '#ffe0cc'], ['stars', '#f0e2ff'], ['checker', '#e2f5d6']];
   function sew() {
     K.setBar('Sewing Machine');
+    // three different patterns each game, picked at random, each on a new fabric
+    const ROUNDS = 3, picks = shuffle(SEW_PATHS).slice(0, ROUNDS), fabs = shuffle(SEW_FABRICS);
     let round = 0; const scores = [];
-    const fabric = TT.patternDef('sewFab', 'gingham', '#ffd1e0', '#ffffff');
     function play() {
-      if (round >= SEW_PATHS.length) return end();
-      const P0 = SEW_PATHS[round];
-      K.hud(`<span class="g-pill">Pattern ${round + 1} of ${SEW_PATHS.length}</span>`);
+      if (round >= ROUNDS) return end();
+      const P0 = picks[round];
+      const fabric = TT.patternDef('sewFab', fabs[round][0], fabs[round][1], '#ffffff');
+      K.hud(`<span class="g-pill">Pattern ${round + 1} of ${ROUNDS}</span>`);
       body().innerHTML = `<div class="sw"><p class="g-say">${P0.name}: put your finger on the needle, then follow it!</p>
         <svg class="sw-field" viewBox="0 0 400 300" role="img" aria-label="Fabric to sew"><defs>${fabric}</defs>
           <rect x="6" y="6" width="388" height="288" rx="22" fill="url(#sewFab)" stroke="#5b3f58" stroke-width="4"/>
@@ -491,6 +509,7 @@
         <p class="rh-help" id="swMsg">Touch the pink circle to start sewing.</p></div>`;
       const svg = $('.sw-field'), guide = $('#swGuide'), needle = $('#swNeedle'), st = $('#swStitches'), fing = $('#swFinger');
       const L = guide.getTotalLength();
+      const secs = Math.max(7, Math.min(13, L / 55)); // longer shapes get more time, same needle speed
       const at = k => guide.getPointAtLength(L * k);
       let finger = null, started = false, on = 0, total = 0, t0 = 0, lastK = 0;
       const p0 = at(0); needle.setAttribute('transform', `translate(${p0.x} ${p0.y})`);
@@ -501,7 +520,7 @@
       svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift);
       K.loop(now => {
         if (!started) return;
-        const k = Math.min(1, (now - t0) / (P0.secs * 1000));
+        const k = Math.min(1, (now - t0) / (secs * 1000));
         const p = at(k);
         needle.setAttribute('transform', `translate(${p.x} ${p.y})`);
         $('#swBar').style.width = (k * 100) + '%';
@@ -524,7 +543,7 @@
     function end() {
       const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
       const stars = 1 + [0.4, 0.6, 0.75, 0.88].filter(x => avg >= x).length;
-      K.finish('sew', { stars, score: Math.round(avg * 100), line: `Your stitches were <b>${Math.round(avg * 100)}%</b> on the line across ${SEW_PATHS.length} patterns.` });
+      K.finish('sew', { stars, score: Math.round(avg * 100), line: `Your stitches were <b>${Math.round(avg * 100)}%</b> on the line across ${ROUNDS} patterns.` });
     }
     play();
   }

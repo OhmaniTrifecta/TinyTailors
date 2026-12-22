@@ -59,7 +59,7 @@ Rules:
 - Economy (keep these rules unless Adolph changes them):
   - Style challenges: 3 stitches a star with 3+ stars, only for improvements, 100/day cap. Daily challenge pays double
     plus a streak bonus. Fashion show 8, twice a day. Photos/save/share are small once-a-day bonuses.
-  - Games (no daily cap): reward = max(1, round(base × 0.7^n)), base by stars 2/4/7/10/12, n = times that same game
+  - Games (no daily cap): reward = max(1, round(base × 0.7^n)), base by stars 4/8/14/20/24, n = times that same game
     already paid today. See `TT.rewardGame` in `js/progress.js`.
   - Daily wheel (`TT.DAILY_WHEEL` in `js/progress.js`): one free spin a day, 20 equal spaces of 3–25 stitches plus a
     1000-stitch jackpot (exactly 1 in 20 = 5%). Doesn't count toward the challenge cap. Menu → Daily wheel; a gold dot on the wallet when ready.

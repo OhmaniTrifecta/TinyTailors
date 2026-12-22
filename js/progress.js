@@ -98,7 +98,7 @@
      No daily limit on games: a new game pays full, replaying the same one pays less each time,
      bottoming out at 1 stitch. (Challenges, fashion shows and photos keep their own daily rules.) */
   TT.DECAY = 0.7;
-  TT.GAME_BASE = [0, 2, 4, 7, 10, 12]; // by stars
+  TT.GAME_BASE = [0, 4, 8, 14, 20, 24]; // by stars (doubled Dec 2026)
   const tidy = day => { for (const kk of Object.keys(P.perDay)) if (!kk.startsWith(day)) delete P.perDay[kk]; for (const kk of Object.keys(P.best)) if (!kk.startsWith(day)) delete P.best[kk]; };
   TT.timesPaid = event => P.perDay[`${TT.todayKey()}:ev:${event}`] || 0;
   TT.rewardFor = (event, base) => base > 0 ? Math.max(1, Math.round(base * Math.pow(TT.DECAY, TT.timesPaid(event)))) : 0;
