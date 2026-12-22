@@ -90,7 +90,7 @@
     $('#tabs').innerHTML = TABS.map(t => {
       const locked = t.slots.length && t.slots.filter(s => TT.SLOTS[s]).every(s => locks.has(s));
       return `<button class="tab" role="tab" id="tab-${t.id}" aria-selected="${t.id === activeTab}" aria-controls="drawer" data-tab="${t.id}">
-        ${tabIcon(t)}<span>${t.label}</span>${locked ? `<span class="lock-badge" title="Locked">${LOCK_SVG}</span>` : ''}</button>`;
+        ${tabIcon(t)}<span>${t.label}</span>${locked ? `<span class="lock-badge" data-unlocktab="${t.id}" title="Locked: Surprise me won't change this. Tap to unlock.">${LOCK_SVG}</span>` : ''}</button>`;
     }).join('');
   }
 
@@ -1108,6 +1108,13 @@
     $('#home').addEventListener('click', () => { stopDance(); $('#app').hidden = true; $('#title').hidden = false; renderParade(); });
 
     $('#tabs').addEventListener('click', e => {
+      // the little lock on a tab means "Surprise me won't change this"; tapping it unlocks
+      const lk = e.target.closest('[data-unlocktab]');
+      if (lk) {
+        const t = TABS.find(x => x.id === lk.dataset.unlocktab);
+        if (t) { t.slots.forEach(s => locks.delete(s)); store.set('tinytailors.locks', [...locks]); Sound.tap(); renderTabs(); renderDrawer(); toast(`${t.label} unlocked: Surprise me can change it again`); }
+        return;
+      }
       const b = e.target.closest('[data-tab]'); if (!b) return;
       activeTab = b.dataset.tab; store.set('tinytailors.tab', activeTab); Sound.tap();
       query = ''; $('#search').value = '';

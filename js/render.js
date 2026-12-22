@@ -222,9 +222,10 @@
     const s = n.toString();
     const groups = Math.floor((s.length - 1) / 3);
     if (groups >= names.length) return 'more than a trevigintillion';
-    // names starting with "sex" (sextillion, sexdecillion) are skipped: say it with the name below instead, e.g. "1,234 quindecillion"
-    const g = /^sex/.test(names[groups]) ? groups - 1 : groups;
-    const lead = s.slice(0, s.length - g * 3).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return `${lead} ${names[g]}`.trim();
+    // just the first group of digits and its name ("10 quindecillion"). Names starting with "sex" (sextillion, sexdecillion)
+    // are never shown: say "thousand" + the name below instead ("202 thousand quindecillion"), the same value.
+    const lead = s.slice(0, s.length - groups * 3);
+    if (/^sex/.test(names[groups])) return `${lead} thousand ${names[groups - 1]}`;
+    return `${lead} ${names[groups]}`.trim();
   };
 })(window.TT);

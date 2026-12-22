@@ -184,7 +184,10 @@ svg { display: block; }
 }
 .tab svg { width: 40px; height: 40px; }
 .tab[aria-selected="true"] { border-color: var(--ink); background: var(--butter); box-shadow: 0 3px 0 var(--ink); }
-.tab .lock-badge { position: absolute; top: 2px; right: 4px; width: 16px; height: 16px; }
+.tab .lock-badge { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--mint); border: 2px solid var(--ink); cursor: pointer; }
+.tab .lock-badge svg { width: 15px; height: 15px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.tab .lock-badge svg rect { fill: #fff; stroke: var(--ink); }
 .drawer { padding: 14px 16px 18px; display: grid; gap: 18px; }
 .section { display: grid; gap: 10px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
