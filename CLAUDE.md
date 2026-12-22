@@ -86,6 +86,8 @@ Rules:
   their event `timeStamp`, and each device learns a tap offset (±120 ms, saved as `tt-rh-offset`). Poses can draw extras with `draw(pose)` (the 67 pose).
 - Fabric patterns (`TT.PATTERNS` in `js/core.js`): 31 of the 31 slots share codes allow are used (5 bits; 31 means a custom fabric).
   More patterns need a new share-code version first.
+- Poses: Point, Chill, Twirl and Jump have `hidden: true` (they looked like Wave, Stand, Dab and Hooray). Hidden items stay in their
+  lists for share codes and games but aren't shown in menus or Surprise me (`owned`/`shown` in `js/app.js`). New poses go at the END (5 bits, up to 32).
 - Closet holds 30 looks; when full, the player picks which look to remove (`addToCloset` in `js/app.js`).
 - Credit on the title screen: "App design by Sophia and Sabrina Pernal" (no year).
 - After any change: bump `?v=` in index.html, commit with the attribution lines, push to `main`.

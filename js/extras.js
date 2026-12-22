@@ -175,16 +175,16 @@
     { id: 'hooray', name: 'Hooray!', l: 98, r: -98 },
     { id: 'tada', name: 'Ta-da!', l: 70, r: -70 },
     { id: 'shy', name: 'Shy', l: -24, r: 24, tilt: -9 },
-    { id: 'jump', name: 'Jump!', l: 92, r: -92, lift: -28 },
-    { id: 'point', name: 'Point', l: 0, r: -95, tilt: -4 },
+    { id: 'jump', name: 'Jump!', l: 92, r: -92, lift: -28, hidden: true }, // looked like Hooray
+    { id: 'point', name: 'Point', l: 0, r: -95, tilt: -4, hidden: true }, // looked like Wave
     { id: 'dab', name: 'Dab', l: 96, r: -55, tilt: 12 },
-    { id: 'lean', name: 'Chill', l: 12, r: -12, tilt: 10 },
+    { id: 'lean', name: 'Chill', l: 12, r: -12, tilt: 10, hidden: true }, // looked like Stand
     { id: 'superstar', name: 'Superstar', l: 100, r: -30, tilt: -6, lift: -12, locked: 110 },
     { id: 'ballerina', name: 'Ballerina', l: 102, r: -102, lift: -16, tilt: 3, locked: 110 },
     // players' ideas (Nov 2026): dance moves for the dance battle, and the 67 pose
     { id: 'disco', name: 'Disco', l: -18, r: -118, tilt: -8 },
     { id: 'groove', name: 'Groove', l: 40, r: 40, tilt: -10, lift: -6 },
-    { id: 'twirl', name: 'Twirl', l: 112, r: -52, tilt: 8, lift: -14 },
+    { id: 'twirl', name: 'Twirl', l: 112, r: -52, tilt: 8, lift: -14, hidden: true }, // looked like Dab
     { id: 'robot', name: 'Robot', l: 62, r: 0, tilt: 0 },
     { id: 'sixseven', name: '67', l: 46, r: -20, tilt: 6, draw: sixSeven }
   ].map(p => Object.assign({ tilt: 0, lift: 0, draw: () => '' }, p));

@@ -148,7 +148,7 @@
     const cur = e.id ? TT.itemOf(slot, e.id) : null;
     const extra = slot === 'scene' ? ' scene-item' : slot === 'fx' ? ' fx-item' : slot === 'pose' ? ' pose-item' : '';
     let items = S.none ? itemButton(slot, null) : '';
-    items += S.items.map(it => itemButton(slot, it, extra)).join('');
+    items += shown(S, e).map(it => itemButton(slot, it, extra)).join('');
     const fixed = cur && cur.fixed;
     let rows = '';
     if (S.palette) {
@@ -168,7 +168,7 @@
     const locked = locks.has(slot);
     const favOn = cur && TT.isFav(slot, cur.id);
     return `<div class="section">
-      <div class="section-head"><h2>${S.label}<span class="count">${S.items.length} to pick</span></h2>
+      <div class="section-head"><h2>${S.label}<span class="count">${shown(S).length} to pick</span></h2>
         <div class="head-btns">${cur ? `<button class="lock" data-act="fav" data-slot="${slot}" aria-pressed="${!!favOn}" title="Add ${esc(cur.name)} to Faves">${favOn ? '★' : '☆'} Fave</button>` : ''}
         ${slot !== 'pose' ? `<button class="lock" data-act="lock" data-slot="${slot}" aria-pressed="${locked}" title="Keep this when you tap Surprise me">${locked ? LOCK_SVG : UNLOCK_SVG}${locked ? 'Locked' : 'Lock'}</button>` : ''}</div></div>
       <div class="items">${items}</div>${rows}</div>`;
@@ -177,7 +177,7 @@
     const q = query.trim().toLowerCase();
     const groups = [];
     for (const [slot, S] of Object.entries(TT.SLOTS)) {
-      const hits = S.items.filter(it => it.name.toLowerCase().includes(q) || (((TT.TAGS[slot] || {})[it.id] || '').includes(q)));
+      const hits = shown(S).filter(it => it.name.toLowerCase().includes(q) || (((TT.TAGS[slot] || {})[it.id] || '').includes(q)));
       if (hits.length) groups.push(`<div class="section"><div class="section-head"><h2>${S.label}</h2></div><div class="items">${hits.map(it => itemButton(slot, it, slot === 'scene' ? ' scene-item' : '')).join('')}</div></div>`);
     }
     return groups.join('') || `<div class="empty">Nothing called “${esc(query)}” yet. Try “crown”, “beach” or “cozy”.</div>`;
@@ -236,7 +236,9 @@
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   const chance = p => Math.random() < p;
   const ODDS = { hair: 0.45, top: 0.95, bottom: 0.9, shoes: 0.85, hat: 0.6, face: 0.3, neck: 0.4, back: 0.3, hold: 0.55, pet: 0.6, fx: 0.6, blush: 0.85 };
-  const owned = (slot, list) => list.filter(it => !lockedItem(slot, it));
+  // hidden items (retired look-alikes) stay in their lists so old share codes still work, but aren't offered
+  const owned = (slot, list) => list.filter(it => !it.hidden && !lockedItem(slot, it));
+  const shown = (S, e) => S.items.filter(it => !it.hidden || (e && e.id === it.id));
   function randomLook(base, respectLocks = true) {
     const s = clone(base);
     const colors = TT.COLORS.filter(c => !TT.isLocked('color', c));
