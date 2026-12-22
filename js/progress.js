@@ -197,16 +197,16 @@
      Only scrambled (SHA-256) versions of the codes live here, so reading this file doesn't reveal them.
      Each code works once per device; redeemed codes are remembered in progress.codes. */
   const CODES = {
-    '95c44aaa7059e6751ecdea43c08fd199863f03f5a9566a946c22e93fb6e12faa': { stitches: 100 },
-    '39f94fce9252edfc4202449fe4cc4f8b1b4d4ca6738be17f7d779898f7761722': { stitches: 100 },
-    '7eef12ae132cf351b92ac312965b578651922c841c0d56f3f637cbdce44ec708': { stitches: 100 },
-    'a51a6c4012471ff411c5c35158020c874a5894a02d2bb09c454bc466d65ec6e8': { stitches: 100 },
-    'ce448ef1dff0ecc0fc1780c64174659f0835244df6d7fa6093bc91216a58aeec': { stitches: 100 },
-    'c26c6b560afba8fb456b2c0a8ad1f2766547110d00a57dc9bc5d5482aa55d0ec': { stitches: 100 },
-    'bd6f451a54ac7f935db7e0f8029909cf30310ca024e84633bcb9225aa7be363f': { stitches: 100 },
-    '3d2834e553bb1c472d6f6eb0e9cd42b3668bc1759828715da88b424a17155c1b': { stitches: 100 },
-    'ac654570f720515a97b4dd53faf6e2a7231c0ad066896ea2bee82c7b76360a81': { stitches: 100 },
-    '3bd7168c21456648d32b2743c38669e66f673d7b492aeb76fe0143e184a37468': { stitches: 100 },
+    '95c44aaa7059e6751ecdea43c08fd199863f03f5a9566a946c22e93fb6e12faa': { stitches: 1000 },
+    '39f94fce9252edfc4202449fe4cc4f8b1b4d4ca6738be17f7d779898f7761722': { stitches: 1000 },
+    '7eef12ae132cf351b92ac312965b578651922c841c0d56f3f637cbdce44ec708': { stitches: 1000 },
+    'a51a6c4012471ff411c5c35158020c874a5894a02d2bb09c454bc466d65ec6e8': { stitches: 1000 },
+    'ce448ef1dff0ecc0fc1780c64174659f0835244df6d7fa6093bc91216a58aeec': { stitches: 1000 },
+    'c26c6b560afba8fb456b2c0a8ad1f2766547110d00a57dc9bc5d5482aa55d0ec': { stitches: 1000 },
+    'bd6f451a54ac7f935db7e0f8029909cf30310ca024e84633bcb9225aa7be363f': { stitches: 1000 },
+    '3d2834e553bb1c472d6f6eb0e9cd42b3668bc1759828715da88b424a17155c1b': { stitches: 1000 },
+    'ac654570f720515a97b4dd53faf6e2a7231c0ad066896ea2bee82c7b76360a81': { stitches: 1000 },
+    '3bd7168c21456648d32b2743c38669e66f673d7b492aeb76fe0143e184a37468': { stitches: 1000 },
     '9b864b4964786b451603d5fbe81c1c7ff2992fac8c98dbb04be863e435af148d': { all: true },
     '992173bbf0f7d5f042bfbc1bf69ca47c578d55ff6476f3824c93ac972ae1d833': { reset: true }
   };

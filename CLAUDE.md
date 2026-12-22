@@ -61,7 +61,7 @@ Rules:
     Tailor shop scene, Stand pose (`TT.STARTER`). Items without a set price get `TT.BASE_PRICE[kind]` (progress.js `TT.applyPrices`,
     run again at the end of events.js). The color mixer is a 120-stitch buy (`TT.MIXER`). New players start with 0 stitches.
   - Bumping `ECONOMY` in progress.js wipes every player's progress once (`TT.wipeGame`, keeps settings). It is 2.
-  - Secret codes: 10 × 100 stitches, one unlock-everything code, one reset code (asks "are you sure?", then `TT.wipeGame`).
+  - Secret codes: 10 × 1000 stitches, one unlock-everything code, one reset code (asks "are you sure?", then `TT.wipeGame`).
   - A perfect 5-star game pays 100 stitches every time (`TT.PERFECT_GAME`); 1–4 stars use the formula below.
   - Style challenges: 3 stitches a star with 3+ stars, only for improvements, 100/day cap. Daily challenge pays double
     plus a streak bonus. Fashion show 8, twice a day. Photos/save/share are small once-a-day bonuses.
