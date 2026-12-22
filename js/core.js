@@ -158,7 +158,22 @@ window.TT = window.TT || {};
     { id: 'glitter', name: 'Glitter', locked: 85 },
     { id: 'leopard', name: 'Leopard', locked: 65 },
     { id: 'strawberries', name: 'Strawberries', locked: 65 },
-    { id: 'clouds', name: 'Fluffy clouds', locked: 70 }
+    { id: 'clouds', name: 'Fluffy clouds', locked: 70 },
+    // more fabrics (Dec 2026). Share codes fit patterns 0–30, so at most 14 more can ever go here.
+    { id: 'pinstripe', name: 'Pinstripes' },
+    { id: 'chevron', name: 'Chevron' },
+    { id: 'argyle', name: 'Argyle' },
+    { id: 'waves', name: 'Waves' },
+    { id: 'bigdots', name: 'Big dots' },
+    { id: 'paws', name: 'Paw prints' },
+    { id: 'buttons', name: 'Buttons' },
+    { id: 'snowflakes', name: 'Snowflakes' },
+    { id: 'cherries', name: 'Cherries', locked: 60 },
+    { id: 'bows', name: 'Bows', locked: 70 },
+    { id: 'moons', name: 'Moon & stars', locked: 75 },
+    { id: 'scales', name: 'Mermaid scales', locked: 90 },
+    { id: 'candy', name: 'Candy stripes', locked: 80 },
+    { id: 'tiedye', name: 'Tie-dye', locked: 120 }
   ];
   TT.patternDef = function (id, kind, base, accent) {
     if (!kind || kind === 'solid') return '';
@@ -186,6 +201,20 @@ window.TT = window.TT || {};
       case 'strawberries': s = 30; body = `<rect width="30" height="30" fill="${base}"/>` + [[8, 9], [23, 23]].map(([x, y]) => `<path d="M${x - 5},${y - 2} q5,-3 10,0 q-1,9 -5,10 q-4,-1 -5,-10z" fill="#ff6f86"/><path d="M${x - 4},${y - 3} l4,-3 l4,3z" fill="#7fcf8f"/><circle cx="${x - 1}" cy="${y + 2}" r=".8" fill="#fff3a8"/><circle cx="${x + 2}" cy="${y + 4}" r=".8" fill="#fff3a8"/>`).join(''); break;
       case 'clouds': s = 36; body = `<rect width="36" height="36" fill="${base}"/>` + [[9, 10], [27, 28]].map(([x, y]) => `<circle cx="${x - 4}" cy="${y}" r="4" fill="${W}"/><circle cx="${x + 1}" cy="${y - 2}" r="5" fill="${W}"/><circle cx="${x + 6}" cy="${y}" r="4" fill="${W}"/><rect x="${x - 8}" y="${y}" width="18" height="4" rx="2" fill="${W}"/>`).join(''); break;
       case 'checker': s = 20; body = `<rect width="20" height="20" fill="${base}"/><rect width="10" height="10" fill="${pale ? '#ffd0df' : W}" opacity=".8"/><rect x="10" y="10" width="10" height="10" fill="${pale ? '#ffd0df' : W}" opacity=".8"/>`; break;
+      case 'pinstripe': s = 12; body = `<rect width="12" height="12" fill="${base}"/><rect x="5" width="1.6" height="12" fill="${acc}"/>`; break;
+      case 'chevron': s = 24; body = `<rect width="24" height="24" fill="${base}"/><path d="M0,10 L6,4 L12,10 L18,4 L24,10 M0,22 L6,16 L12,22 L18,16 L24,22" fill="none" stroke="${acc}" stroke-width="3.2" stroke-linejoin="round"/>`; break;
+      case 'argyle': s = 28; body = `<rect width="28" height="28" fill="${base}"/><path d="M14,0 L28,14 L14,28 L0,14Z" fill="${d}" opacity=".35"/><path d="M0,0 L28,28 M28,0 L0,28" stroke="${W}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".9"/>`; break;
+      case 'waves': s = 24; body = `<rect width="24" height="24" fill="${base}"/><path d="M0,8 q6,-6 12,0 t12,0 M0,20 q6,-6 12,0 t12,0" fill="none" stroke="${acc}" stroke-width="2.8" stroke-linecap="round"/>`; break;
+      case 'bigdots': s = 34; body = `<rect width="34" height="34" fill="${base}"/><circle cx="9" cy="9" r="7" fill="${pale ? acc : W}"/><circle cx="26" cy="26" r="7" fill="${pale ? acc : W}"/>`; break;
+      case 'paws': s = 30; body = `<rect width="30" height="30" fill="${base}"/>` + [[9, 10], [23, 24]].map(([x, y]) => `<ellipse cx="${x}" cy="${y + 2}" rx="3.6" ry="3" fill="${pale ? '#c99a7a' : l}"/>` + [[-3.8, -2.6], [-1.3, -4.4], [1.3, -4.4], [3.8, -2.6]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="1.3" fill="${pale ? '#c99a7a' : l}"/>`).join('')).join(''); break;
+      case 'buttons': s = 30; body = `<rect width="30" height="30" fill="${base}"/>` + [[8, 8, '#ffe58a'], [22, 22, pale ? '#ffb3cc' : W]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="${d}" stroke-width="1"/>` + [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r=".7" fill="${d}"/>`).join('')).join(''); break;
+      case 'snowflakes': s = 30; body = `<rect width="30" height="30" fill="${base}"/>` + [[8, 8, 5], [22, 21, 4]].map(([x, y, r]) => [0, 60, 120].map(a => `<path d="M${x},${y - r} L${x},${y + r}" transform="rotate(${a} ${x} ${y})" stroke="${pale ? '#9cc8ff' : W}" stroke-width="1.4" stroke-linecap="round"/>`).join('')).join(''); break;
+      case 'cherries': s = 30; body = `<rect width="30" height="30" fill="${base}"/>` + [[9, 11], [23, 24]].map(([x, y]) => `<path d="M${x - 3},${y} q2,-7 6,-9 M${x + 3},${y} q-1,-6 0,-9" fill="none" stroke="#5aa86a" stroke-width="1.2"/><circle cx="${x - 3}" cy="${y + 1}" r="2.8" fill="#ff5a78"/><circle cx="${x + 3}" cy="${y + 1}" r="2.8" fill="#ff5a78"/><circle cx="${x - 4}" cy="${y}" r=".8" fill="#fff"/>`).join(''); break;
+      case 'bows': s = 30; body = `<rect width="30" height="30" fill="${base}"/>` + [[9, 9], [23, 23]].map(([x, y]) => `<path d="M${x},${y} L${x - 6},${y - 4} L${x - 6},${y + 4}Z M${x},${y} L${x + 6},${y - 4} L${x + 6},${y + 4}Z" fill="${pale ? '#ff8fb1' : W}"/><circle cx="${x}" cy="${y}" r="1.8" fill="${d}"/>`).join(''); break;
+      case 'moons': s = 32; body = `<rect width="32" height="32" fill="${base}"/><path d="M11,4 a7,7 0 1,0 6,11 a5.5,5.5 0 1,1 -6,-11z" fill="#ffe58a"/>` + TT.star(24, 22, 3.6, pale ? '#ffcf4a' : W, 0) + TT.star(6, 26, 2.2, pale ? '#ffcf4a' : W, 0); break;
+      case 'scales': s = 16; body = `<rect width="16" height="16" fill="${base}"/><path d="M0,8 a4,4 0 0,0 8,0 a4,4 0 0,0 8,0 M-4,16 a4,4 0 0,0 8,0 a4,4 0 0,0 8,0 a4,4 0 0,0 8,0" fill="none" stroke="${pale ? acc : W}" stroke-width="2"/>`; break;
+      case 'candy': s = 24; body = `<rect width="24" height="24" fill="${pale ? '#ffffff' : W}"/><path d="M-6,6 L6,-6 M-6,18 L18,-6 M-6,30 L30,-6 M6,30 L30,6 M18,30 L30,18" stroke="${pale ? '#ff6f96' : base}" stroke-width="5"/>`; break;
+      case 'tiedye': s = 40; body = `<rect width="40" height="40" fill="${base}"/>` + [['#ff9eb0', 17], ['#ffe98a', 13], ['#9cd3ff', 9], ['#c8a8ff', 5]].map(([c, r]) => `<circle cx="20" cy="20" r="${r}" fill="none" stroke="${c}" stroke-width="3.4" opacity=".85"/>`).join('') + `<circle cx="0" cy="0" r="7" fill="#a8e8b8" opacity=".7"/><circle cx="40" cy="40" r="7" fill="#ffc38a" opacity=".7"/><circle cx="40" cy="0" r="6" fill="#ffe98a" opacity=".6"/><circle cx="0" cy="40" r="6" fill="#9cd3ff" opacity=".6"/>`; break;
       default: return '';
     }
     return `<pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse">${body}</pattern>`;

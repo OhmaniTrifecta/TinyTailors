@@ -84,6 +84,8 @@ Rules:
   always on paper doll/coloring pages. They link to `TT.lookLink(code)` (the live site unless already on a tinytailors host).
 - Runway Rhythm timing: the song clock uses `getOutputTimestamp()` when available (`Sound.playSong` → `clockMs(at)`), taps are judged by
   their event `timeStamp`, and each device learns a tap offset (±120 ms, saved as `tt-rh-offset`). Poses can draw extras with `draw(pose)` (the 67 pose).
+- Fabric patterns (`TT.PATTERNS` in `js/core.js`): 31 of the 31 slots share codes allow are used (5 bits; 31 means a custom fabric).
+  More patterns need a new share-code version first.
 - Closet holds 30 looks; when full, the player picks which look to remove (`addToCloset` in `js/app.js`).
 - Credit on the title screen: "App design by Sophia and Sabrina Pernal" (no year).
 - After any change: bump `?v=` in index.html, commit with the attribution lines, push to `main`.
