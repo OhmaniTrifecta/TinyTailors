@@ -23,7 +23,8 @@
   /* ---------------- the calendar ----------------
      ready: true once the month has its own items and challenges. */
   TT.EVENTS = [
-    { month: 0, id: 'icepalace', name: 'Ice Palace Snow Day', emoji: '❄️', color: '#cfe9ff', ink: '#4a78b8', blurb: 'Ice skates, snow forts and a sparkly ice palace.' },
+    { month: 0, id: 'icepalace', name: 'Ice Palace Snow Day', emoji: '❄️', color: '#cfe9ff', ink: '#4a78b8', blurb: 'Ice skates, snow forts and a sparkly ice palace.', ready: true, scene: 'icepalace',
+      items: [['hat', 'icecrown'], ['top', 'skatedress'], ['back', 'icewings'], ['hold', 'snowglobe'], ['pet', 'penguin']] },
     { month: 1, id: 'bakery', name: 'Sweetheart Bakery', emoji: '💗', color: '#ffd6e5', ink: '#d94f7c', blurb: 'Bake heart cookies and dress up for a sweet party.' },
     { month: 2, id: 'rainbow', name: 'Rainbow Lucky Clover', emoji: '🌈', color: '#d9f5d0', ink: '#3f9a5a', blurb: 'Hunt for four-leaf clovers at the end of the rainbow.' },
     { month: 3, id: 'gardenparty', name: 'Rainy Day Garden Party', emoji: '🌷', color: '#e3f0ff', ink: '#5a7fc0', blurb: 'Puddle-jumping, tulips and a picnic under umbrellas.' },
@@ -193,6 +194,86 @@
     return s;
   }));
 
+  /* ================= January: Ice Palace Snow Day ================= */
+  const ICE = '#e6f6ff', ICE2 = '#b9dcf2';
+  // a six-armed snowflake (outlined, so it shows on white)
+  const flake = (x, y, r, col = '#fffdf9', sw = 3) => {
+    let d = '';
+    for (let i = 0; i < 3; i++) {
+      const a = i * Math.PI / 3, dx = r * Math.cos(a), dy = r * Math.sin(a);
+      d += `M${(x - dx).toFixed(1)},${(y - dy).toFixed(1)} L${(x + dx).toFixed(1)},${(y + dy).toFixed(1)} `;
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3, bx = x + r * 0.6 * Math.cos(a), by = y + r * 0.6 * Math.sin(a), k = r * 0.32;
+      d += `M${(bx + k * Math.cos(a + 2.4)).toFixed(1)},${(by + k * Math.sin(a + 2.4)).toFixed(1)} L${bx.toFixed(1)},${by.toFixed(1)} L${(bx + k * Math.cos(a - 2.4)).toFixed(1)},${(by + k * Math.sin(a - 2.4)).toFixed(1)} `;
+    }
+    return S(d, OL, sw + 3) + S(d, col, sw);
+  };
+  const sparkle = (x, y, r, col = '#ffffff') => P(`M${x},${y - r} Q${x + r * 0.2},${y - r * 0.2} ${x + r},${y} Q${x + r * 0.2},${y + r * 0.2} ${x},${y + r} Q${x - r * 0.2},${y + r * 0.2} ${x - r},${y} Q${x - r * 0.2},${y - r * 0.2} ${x},${y - r}Z`, col, 0);
+  // a little ice-palace tower with a pointy roof
+  const tower = (x, y, w, h, col, roof) => R(x - w / 2, y - h, w, h, 4, col, 3) + P(`M${x - w / 2 - 5},${y - h + 2} L${x},${y - h - w * 1.1} L${x + w / 2 + 5},${y - h + 2}Z`, roof, 3) +
+    R(x - w * 0.18, y - h * 0.7, w * 0.36, h * 0.24, w * 0.18, '#9cc4ff', 2.5);
+  TT.HATS.push(I('icecrown', 'Snowflake crown', c => {
+    let s = '';
+    [[146, 74], [173, 62], [227, 62], [254, 74]].forEach(([x, y]) => { s += P(`M${x - 13},106 L${x},${y} L${x + 13},106Z`, ICE, 3.5) + S(`M${x - 3},100 L${x},${y + 12}`, '#ffffff', 2.5); });
+    s += P('M184,106 L200,40 L216,106Z', ICE, 3.5) + S('M197,100 L200,56', '#ffffff', 2.5);
+    s += R(130, 98, 140, 26, 13, c.fill, 4) + S('M140,104 L260,104', c.light, 3, 'opacity=".8"');
+    s += [152, 176, 224, 248].map(x => C(x, 111, 4.5, '#ffffff', 2.5)).join('') + C(200, 111, 7, ICE, 3);
+    return s + flake(200, 38, 13, '#fffdf9', 2.5) + sparkle(140, 70, 6) + sparkle(262, 60, 5);
+  }, { event: 'icepalace', locked: 75, evColor: 'sky' }));
+  TT.TOPS.push(I('skatedress', 'Figure skater dress', c => {
+    let ruffle = 'M118,364';
+    for (let i = 0; i < 8; i++) { const x = 118 + i * 20.5; ruffle += ` Q${(x + 10.25).toFixed(1)},${i % 2 ? 380 : 378} ${(x + 20.5).toFixed(1)},364`; }
+    return T.longSl(c.fill, '#fffdf9') + T.sl(sparkle(138, 290, 5) + sparkle(126, 306, 4)) +
+      P(`M132,318 Q122,340 118,364 ${ruffle.slice(8)} Q278,340 268,318Z`, c.light) + S('M150,334 L142,368 M176,336 L172,372 M200,336 L200,374 M224,336 L228,372 M250,334 L258,368', c.fill, 2.5, 'opacity=".8"') +
+      T.body(334, c.fill) + P('M150,242 Q200,272 250,242 L248,256 Q200,286 152,256Z', '#fffdf9', 3) +
+      flake(176, 296, 9, '#fffdf9', 2) + flake(226, 304, 7, '#fffdf9', 2) + sparkle(204, 318, 5) + sparkle(160, 316, 4) + sparkle(244, 280, 4) +
+      R(130, 326, 140, 10, 5, c.dark, 3);
+  }, { event: 'icepalace', locked: 95, evColor: 'periwinkle' }));
+  TT.BACK.push(I('icewings', 'Icicle wings', c => ({
+    back: SYM(P('M180,278 L148,226 L112,186 L118,214 L76,196 L92,232 L52,234 L88,262 L58,286 L104,292 L80,330 L126,318 L122,350 L156,316 L180,302Z', c.lighter, 4, 'fill-opacity=".85"') +
+      S('M178,282 L114,190 M178,286 L78,200 M178,290 L58,236 M178,296 L62,284 M178,300 L84,326 M178,304 L124,346', c.light, 2.5) +
+      sparkle(96, 220, 7) + sparkle(84, 300, 6) + sparkle(130, 260, 5))
+  }), { event: 'icepalace', locked: 90, evColor: 'sky' }));
+  TT.HOLD.push(I('snowglobe', 'Ice palace snow globe', c => {
+    const glass = C(288, 296, 32, ICE, 3.5, 'fill-opacity=".9"');
+    return glass + tower(270, 314, 13, 22, '#fffdf9', '#cfa8ff') + tower(306, 314, 13, 22, '#fffdf9', '#cfa8ff') + tower(288, 316, 18, 34, '#fffdf9', '#9cd3ff') +
+      E(288, 318, 27, 7, '#ffffff', 0) + C(270, 282, 2.4, '#ffffff', 0) + C(304, 276, 2.2, '#ffffff', 0) + C(310, 296, 2.6, '#ffffff', 0) + C(280, 272, 2, '#ffffff', 0) +
+      C(288, 296, 32, 'none', 3.5) + S('M266,284 Q270,272 280,266', '#ffffff', 3.5) +
+      P('M260,322 L316,322 L322,344 Q288,350 254,344Z', c.fill, 3.5) + S('M264,333 L312,333', c.dark, 2.5) + TT.star(288, 340, 4, GOLD, 1.5);
+  }, { event: 'icepalace', locked: 60, evColor: 'lavender' }));
+  TT.PETS.push(I('penguin', 'Pebble the penguin', c => {
+    const N = '#5f5a7a';
+    return E(56, 432, 9, 4, '#ffb36b', 2.5) + E(82, 432, 9, 4, '#ffb36b', 2.5) +
+      P('M48,404 Q36,412 38,424 Q46,420 52,414Z M92,404 Q104,412 102,424 Q94,420 88,414Z', N, 3) +
+      E(70, 406, 24, 28, N, 3) + E(70, 414, 16, 19, '#fffdf9', 0) + P('M54,388 Q62,398 70,392 Q78,398 86,388 Q84,378 70,378 Q56,378 54,388Z', '#fffdf9', 0) +
+      C(62, 389, 2.8, INK, 0) + C(78, 389, 2.8, INK, 0) + C(63, 388, 1, '#ffffff', 0) + C(79, 388, 1, '#ffffff', 0) +
+      P('M65,396 L75,396 L70,403Z', '#ffb36b', 2) + E(56, 398, 4, 2.5, '#ff9ec0', 0) + E(84, 398, 4, 2.5, '#ff9ec0', 0) +
+      P('M50,404 Q70,414 90,404 L90,412 Q70,422 50,412Z', c.fill, 3) + P('M80,410 L90,432 L98,428 L88,408Z', c.fill, 3) +
+      P('M52,384 Q50,362 70,360 Q90,362 88,384 Q70,378 52,384Z', c.fill, 3) + C(70, 356, 6, '#fffdf9', 2.5);
+  }, { event: 'icepalace', locked: 105 }));
+  TT.SCENES.push(I('icepalace', 'Ice palace', () => {
+    let s = bg('#cfe4ff') + `<rect x="-10" y="-10" width="420" height="180" fill="#e9dcff" opacity=".5"/>`;
+    // soft aurora ribbons
+    s += S('M-10,70 Q90,30 200,70 Q300,110 410,60', '#b5ecd8', 14, 'opacity=".6"') + S('M-10,100 Q110,60 210,96 Q310,130 410,90', '#d8c2ff', 10, 'opacity=".6"');
+    s += dots(961, 26, '#ffffff', 1, 2.6, 0, 200, 0.9);
+    // far snowy hills
+    s += P('M-10,290 Q80,240 180,282 Q280,236 410,276 L410,380 L-10,380Z', '#eef6ff', 0);
+    // the ice palace
+    s += R(150, 170, 180, 130, 6, ICE, 3.5) + P('M150,170 L150,160 L166,160 L166,170 L182,170 L182,160 L198,160 L198,170 L214,170 L214,160 L230,160 L230,170 L246,170 L246,160 L262,160 L262,170 L278,170 L278,160 L294,160 L294,170 L310,170 L310,160 L330,160 L330,170Z', ICE, 3);
+    s += tower(150, 300, 40, 170, ICE, '#cfa8ff') + tower(330, 300, 40, 170, ICE, '#cfa8ff') + tower(240, 300, 54, 200, '#f4faff', '#9cd3ff');
+    s += P('M222,300 L222,262 Q240,238 258,262 L258,300Z', '#9cc4ff', 3) + C(250, 282, 2.5, '#fffdf9', 0);
+    s += [[186, 200], [294, 200], [186, 240], [294, 240]].map(([x, y]) => R(x - 9, y, 18, 24, 9, '#9cc4ff', 2.5)).join('');
+    s += S('M165,180 L170,196 M200,180 L204,192 M282,180 L286,194 M312,180 L316,192', ICE2, 3);
+    s += flake(56, 150, 14, '#fffdf9', 3) + C(150, 98, 6, GOLD, 2.5) + C(330, 98, 6, GOLD, 2.5);
+    // snowy ground and frozen pond
+    s += ground(330, '#f7fbff') + E(270, 392, 120, 26, '#bfe0ff', 3) + S('M190,388 Q220,380 250,386 M290,398 Q320,392 346,396', '#ffffff', 3);
+    // snow fort on the right
+    s += R(344, 316, 64, 44, 10, '#ffffff', 3.5) + [352, 372, 392].map(x => R(x - 8, 304, 16, 14, 4, '#ffffff', 3)).join('') + S('M344,336 L408,336 M370,316 L370,336 M388,336 L388,360 M356,336 L356,360', ICE2, 2.5);
+    s += dots(962, 30, '#ffffff', 1.5, 4, 0, 460, 0.95) + sparkle(120, 140, 8) + sparkle(370, 210, 7) + sparkle(330, 430, 6) + sparkle(196, 446, 5);
+    return s;
+  }));
+
   /* ---------------- theme tags for event items ---------------- */
   Object.assign(TT.TAGS.hat, { pumpkinhat: 'spooky autumn party halloween', leafcrown: 'autumn nature harvest fairy' });
   Object.assign(TT.TAGS.top, { mummy: 'spooky halloween', chunkyknit: 'cozy autumn winter harvest', jester: 'party royal music' });
@@ -208,6 +289,12 @@
   Object.assign(TT.TAGS.hold, { present: 'toyshop party' });
   Object.assign(TT.TAGS.pet, { gingerbread: 'toyshop food winter' });
   Object.assign(TT.TAGS.scene, { toyworkshop: 'toyshop winter cozy party' });
+  Object.assign(TT.TAGS.hat, { icecrown: 'icepalace winter royal fancy magic' });
+  Object.assign(TT.TAGS.top, { skatedress: 'icepalace winter sporty ballet fancy' });
+  Object.assign(TT.TAGS.back, { icewings: 'icepalace winter magic fairy' });
+  Object.assign(TT.TAGS.hold, { snowglobe: 'icepalace winter magic' });
+  Object.assign(TT.TAGS.pet, { penguin: 'icepalace winter sea' });
+  Object.assign(TT.TAGS.scene, { icepalace: 'icepalace winter royal magic' });
 
   /* ---------------- event challenges ----------------
      These pay like regular challenges. The first time you get 4 stars or more on one during the
@@ -230,6 +317,11 @@
       { id: 'ev-wrapping', text: 'Help the toymakers wrap presents', prize: ['hat', 'elfhat'], rules: [tg('toyshop', 2, 35, 'toy workshop things', 'Dress like a toymaker: an elf hat, a twinkle light sweater or a gift backpack.'), { type: 'hold', tags: ['toyshop', 'party'], w: 25, tip: 'Hold a wrapped present (or something fun for a party).' }, sc('toyshop winter', 20, 'Head to the toy workshop.'), dr(20)] },
       { id: 'ev-lightparade', text: 'Lead the twinkly holiday parade', prize: ['top', 'twinklesweater'], rules: [tg('winter cozy', 2, 30, 'wintry things', 'Bundle up: a sweater, a scarf, a beanie or boots.'), { type: 'someColors', families: ['red', 'green', 'white'], min: 2, w: 30, tip: 'Use holiday colors: red, green and white.' }, { type: 'notStand', w: 15, tip: 'Wave or march! Pick a fun pose.' }, dr(25)] },
       { id: 'ev-snowynight', text: 'Deliver toys on a snowy night', prize: ['pet', 'gingerbread'], rules: [sc('winter toyshop', 25, 'Pick a snowy scene or the toy workshop.'), tg('winter', 2, 30, 'snowy-night things', 'Keep warm: a scarf, mittens, boots or a cozy hat.'), tg('toyshop party', 1, 25, 'a present', 'Bring a present to deliver!'), dr(20)] }
+    ],
+    icepalace: [
+      { id: 'ev-skating', text: 'Twirl on the frozen pond', prize: ['top', 'skatedress'], rules: [tg('icepalace winter', 2, 35, 'icy things', 'Skate in style: a figure skater dress, a snowflake crown, a scarf or boots.'), { type: 'notStand', w: 20, tip: 'Strike a skating pose: wave, dance or leap!' }, sc('icepalace winter', 20, 'Head to the ice palace or the snow day scene.'), dr(25)] },
+      { id: 'ev-snowfort', text: 'Build a snow fort with Pebble', prize: ['pet', 'penguin'], rules: [tg('winter cozy', 3, 40, 'warm things', 'Bundle up: a beanie, a scarf, a puffer jacket and boots.'), { type: 'someColors', families: ['white', 'blue'], min: 2, w: 20, tip: 'Use snowy colors: white and icy blue.' }, sc('winter', 20, 'Pick a snowy scene, like the ice palace.'), dr(20)] },
+      { id: 'ev-iceball', text: 'Dance at the sparkly Ice Palace ball', prize: ['hat', 'icecrown'], rules: [tg('icepalace', 1, 25, 'ice palace things', 'Add something icy: icicle wings, a snow globe or a skater dress.'), tg('fancy royal', 2, 30, 'fancy things', 'It\'s a royal ball: try a crown, pearls or a gown.'), sc('icepalace royal', 20, 'Pick the ice palace scene.'), dr(25)] }
     ]
   };
   TT.eventChallenges = id => TT.EVENT_CHALLENGES[id] || [];

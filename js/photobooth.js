@@ -23,6 +23,8 @@
     { id: 'leaf', name: 'Autumn leaf', event: 'harvest', draw: () => P('M-20,14 Q-24,-18 18,-22 Q22,8 -20,14Z', '#ff9f5a', 3.5) + S('M-16,10 Q0,-4 14,-18', '#d9744e', 2.5) },
     { id: 'giftbox', name: 'Present', event: 'toyshop', draw: () => R(-24, -16, 48, 40, 6, '#ff6f86', 3.5) + R(-5, -16, 10, 40, 0, '#ffe17a', 0) + R(-24, -2, 48, 9, 0, '#ffe17a', 0) + R(-24, -16, 48, 40, 6, 'none', 3.5) + P('M0,-16 q-16,-14 -18,-2 q4,6 18,2z M0,-16 q16,-14 18,-2 q-4,6 -18,2z', '#ffe17a', 2.5) },
     { id: 'candycane', name: 'Candy cane', event: 'toyshop', draw: () => S('M6,28 L6,-10 Q6,-26 -8,-26 Q-22,-26 -22,-12', OL, 13) + S('M6,28 L6,-10 Q6,-26 -8,-26 Q-22,-26 -22,-12', '#fffdf9', 8) + S('M6,28 L6,-10 Q6,-26 -8,-26 Q-22,-26 -22,-12', '#ff6f86', 8, 'stroke-dasharray="6 6"') },
+    { id: 'snowflake', name: 'Snowflake', event: 'icepalace', draw: () => { let d = ''; for (let i = 0; i < 3; i++) { const t = i * Math.PI / 3, x = 26 * Math.cos(t), y = 26 * Math.sin(t); d += `M${(-x).toFixed(1)},${(-y).toFixed(1)} L${x.toFixed(1)},${y.toFixed(1)} `; } for (let i = 0; i < 6; i++) { const t = i * Math.PI / 3, bx = 16 * Math.cos(t), by = 16 * Math.sin(t); d += `M${(bx + 8 * Math.cos(t + 2.4)).toFixed(1)},${(by + 8 * Math.sin(t + 2.4)).toFixed(1)} L${bx.toFixed(1)},${by.toFixed(1)} L${(bx + 8 * Math.cos(t - 2.4)).toFixed(1)},${(by + 8 * Math.sin(t - 2.4)).toFixed(1)} `; } return S(d, OL, 8) + S(d, '#cfeaff', 4.5) + C(0, 0, 5, '#ffffff', 3); } },
+    { id: 'mitten', name: 'Mitten', event: 'icepalace', draw: () => P('M-16,22 L-18,-6 Q-20,-26 0,-26 Q18,-26 16,-6 L22,-12 Q30,-8 24,2 L14,18 L14,22Z', '#9cd3ff', 3.5) + R(-20, 18, 38, 12, 5, '#fffdf9', 3.5) + S('M-10,-12 L6,-12 M-10,0 L6,0', '#ffffff', 3, 'stroke-dasharray="3 4"') },
   ];
   /* speech bubbles: a word inside a bubble */
   const WORDS = ['Hi!', 'Wow!', 'So cute!', 'Best friends!', 'Ta-da!', 'Yay!', 'I love it!', 'Boo!'];
@@ -43,6 +45,7 @@
     { id: 'spooky', name: 'Spooky', event: 'masquerade', draw: (w, h) => edge(w, h, (x, y, i) => i % 3 === 0 ? E(x, y, 11, 10, '#ffa05c', 2.5) + S(`M${x},${y - 10} l2,-5`, '#6bb27a', 3) : C(x, y, 5, '#cfa8ff', 2)) },
     { id: 'leaves', name: 'Falling leaves', event: 'harvest', draw: (w, h) => edge(w, h, (x, y, i) => P(`M${x - 9},${y + 6} Q${x - 11},${y - 8} ${x + 8},${y - 10} Q${x + 10},${y + 4} ${x - 9},${y + 6}Z`, ['#ff9f5a', '#ffcf5a', '#ff7d6b'][i % 3], 2.5)) },
     { id: 'twinkle', name: 'Twinkle lights', event: 'toyshop', draw: (w, h) => edge(w, h, (x, y, i) => E(x, y, 7, 10, ['#ff6f86', '#ffe17a', '#9ee6c0', '#9cd3ff', '#cfa8ff'][i % 5], 2.5) + R(x - 4, y - 14, 8, 6, 2, '#5b3f58', 0)) },
+    { id: 'frosty', name: 'Frosty', event: 'icepalace', draw: (w, h) => edge(w, h, (x, y, i) => i % 3 === 2 ? C(x, y, 5, '#cfeaff', 2) : S(`M${x - 10},${y} L${x + 10},${y} M${x - 5},${y - 9} L${x + 5},${y + 9} M${x - 5},${y + 9} L${x + 5},${y - 9}`, OL, 6) + S(`M${x - 10},${y} L${x + 10},${y} M${x - 5},${y - 9} L${x + 5},${y + 9} M${x - 5},${y + 9} L${x + 5},${y - 9}`, '#cfeaff', 3)) },
   ];
   function edge(w, h, f) {
     let s = '', i = 0;
