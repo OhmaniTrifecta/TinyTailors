@@ -1079,6 +1079,7 @@
     Sound.on = s.sound;
     document.body.classList.toggle('calm', !!s.calm);
     document.body.classList.toggle('big', !!s.big);
+    TT.applyLook(s.look25); // the 2.5D look: drawings and the whole interface
     $('#soundBtn').setAttribute('aria-pressed', s.sound);
   }
   function openSettings() {
@@ -1304,7 +1305,7 @@
     $('#sheet').addEventListener('change', e => {
       const t = e.target; if (!t.matches('[data-set]')) return;
       PR.settings[t.dataset.set] = t.checked; TT.saveProgress(); applySettings();
-      if (t.dataset.set === 'look25') { TT.LOOK.on = t.checked; renderStage(false); renderDrawer(); renderTabs(); renderWallet(); }
+      if (t.dataset.set === 'look25') { renderStage(false); renderDrawer(); renderTabs(); renderWallet(); }
       if (t.dataset.set === 'speak' && t.checked) Sound.say('Hello! I will read names out loud.');
     });
     $('#sheet').addEventListener('submit', e => {

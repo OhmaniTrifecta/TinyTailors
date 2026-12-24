@@ -124,7 +124,7 @@
   );
 
   /* ---------- scenes ---------- */
-  const bg = col => `<rect x="-10" y="-10" width="420" height="490" fill="${col}"/>`;
+  const bg = col => TT.R(-10, -10, 420, 490, 0, col, 0); // a full-scene backdrop (lit softly in the 2.5D look)
   const dots = (seed, n, col, r0, r1, y0, y1, op = 1) => { const r = TT.rng(seed); let s = ''; for (let i = 0; i < n; i++) s += C((r() * 400).toFixed(1), (y0 + r() * (y1 - y0)).toFixed(1), (r0 + r() * (r1 - r0)).toFixed(1), col, 0, `opacity="${op}"`); return s; };
   TT.SCENES.push(
     I('aurora', 'Aurora night', () => bg('#283a66') + dots(201, 50, '#ffffff', 0.8, 2, 0, 260, 0.9) +

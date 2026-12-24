@@ -182,7 +182,7 @@
     const sceneId = (me.scene && me.scene.id) || 'meadow';
     body().innerHTML = `<div class="pp"><svg class="pp-field" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pet parade course">
         <g id="ppBg">${[0, 1, 2].map(i => `<g transform="translate(${i * 400} 0)">${sceneSVG(sceneId, 400, H, `pp${i}-`)}</g>`).join('')}</g>
-        <rect y="${GROUND}" width="${W}" height="${H - GROUND}" fill="#d9b48c"/><path d="M0,${GROUND} H${W}" stroke="#5b3f58" stroke-width="4"/>
+        ${TT.R(0, GROUND, W, H - GROUND, 0, "#d9b48c", 0)}<path d="M0,${GROUND} H${W}" stroke="#5b3f58" stroke-width="4"/>
         <g id="ppStripes"></g><g id="ppThings"></g><g id="ppMe">${look}</g><g id="ppPops"></g></svg>
       <div class="ca-ctrl"><button class="btn-big pp-jump" type="button" data-jump>Jump!</button></div>
       <p class="rh-help">Tap anywhere (or press Space / ↑) to jump over puddles, pots and cones. Grab the buttons!</p></div>`;

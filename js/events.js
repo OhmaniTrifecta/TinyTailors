@@ -11,7 +11,7 @@
   const T = TT.TOPKIT;
   const GOLD = '#ffd84d';
   const I = (id, name, draw, o = {}) => Object.assign({ id, name, draw }, o);
-  const bg = col => `<rect x="-10" y="-10" width="420" height="490" fill="${col}"/>`;
+  const bg = col => TT.R(-10, -10, 420, 490, 0, col, 0); // a full-scene backdrop (lit softly in the 2.5D look)
   const ground = (y, col, sw = 0) => P(`M0,${y} Q100,${y - 10} 200,${y} Q300,${y + 10} 400,${y} L400,470 L0,470Z`, col, sw);
   const dots = (seed, n, col, r0, r1, y0 = 0, y1 = 460, op = 1) => { const r = TT.rng(seed); let s = ''; for (let i = 0; i < n; i++) s += C((r() * 400).toFixed(1), (y0 + r() * (y1 - y0)).toFixed(1), (r0 + r() * (r1 - r0)).toFixed(1), col, 0, `opacity="${op}"`); return s; };
   const leaf = (x, y, a, col, sw = 2.5, k = 1) => P(`M${x},${y} q${10 * k},${-13 * k} ${22 * k},${-4 * k} q${-9 * k},${13 * k} ${-22 * k},${4 * k}z`, col, sw, rot(a, x, y));

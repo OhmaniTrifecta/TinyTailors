@@ -35,7 +35,7 @@
   const cloud = (x, y, s = 1, col = '#ffffff', op = 1) => `<g opacity="${op}">` + C(x, y, 18 * s, col, 0) + C(x + 20 * s, y - 8 * s, 22 * s, col, 0) + C(x + 42 * s, y, 18 * s, col, 0) + E(x + 20 * s, y + 8 * s, 38 * s, 12 * s, col, 0) + '</g>';
   const tree = (x, y, s, leaf, trunk = '#c69c7a') => R(x - 6 * s, y, 12 * s, 40 * s, 4, trunk, 0) + C(x, y - 6 * s, 30 * s, leaf, 0) + C(x - 20 * s, y + 6 * s, 20 * s, leaf, 0) + C(x + 20 * s, y + 6 * s, 20 * s, leaf, 0);
   const dots = (seed, n, col, r0, r1, y0 = 0, y1 = 460, op = 1) => { const r = TT.rng(seed); let s = ''; for (let i = 0; i < n; i++) s += C((r() * 400).toFixed(1), (y0 + r() * (y1 - y0)).toFixed(1), (r0 + r() * (r1 - r0)).toFixed(1), col, 0, `opacity="${op}"`); return s; };
-  const bg = col => `<rect x="-10" y="-10" width="420" height="490" fill="${col}"/>`;
+  const bg = col => TT.R(-10, -10, 420, 490, 0, col, 0); // a full-scene backdrop (lit softly in the 2.5D look)
 
   TT.SCENES = [
     I('tailor', "Tailor's shop", () => {

@@ -5,11 +5,11 @@
 
   /* ---------- runway backdrop (600 × 460) ---------- */
   function runway() {
-    let s = `<rect width="600" height="460" fill="#4a3566"/>`;
-    s += `<path d="M0,0 L130,0 Q100,200 150,360 L0,360Z" fill="#e2668e"/><path d="M600,0 L470,0 Q500,200 450,360 L600,360Z" fill="#e2668e"/>`;
+    let s = `${TT.R(0, 0, 600, 460, 0, "#4a3566", 0)}`;
+    s += `${TT.P("M0,0 L130,0 Q100,200 150,360 L0,360Z", "#e2668e", 0)}${TT.P("M600,0 L470,0 Q500,200 450,360 L600,360Z", "#e2668e", 0)}`;
     s += S('M30,0 Q20,200 60,350 M70,0 Q60,200 100,350 M570,0 Q580,200 540,350 M530,0 Q540,200 500,350', '#c8507a', 5);
-    s += `<rect width="600" height="30" fill="#c8507a"/>` + S('M0,28 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0', '#ffd84d', 4);
-    s += `<path d="M230,330 L370,330 L470,460 L130,460Z" fill="#ffe0ea"/><path d="M230,330 L370,330 L470,460 L130,460Z" fill="none" stroke="#ffd84d" stroke-width="4"/>`;
+    s += `${TT.R(0, 0, 600, 30, 0, "#c8507a", 0)}` + S('M0,28 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0 q25,18 50,0', '#ffd84d', 4);
+    s += `${TT.P("M230,330 L370,330 L470,460 L130,460Z", "#ffe0ea", 0)}<path d="M230,330 L370,330 L470,460 L130,460Z" fill="none" stroke="#ffd84d" stroke-width="4"/>`;
     s += [180, 300, 420].map(x => `<path d="M${x},30 L${x - 60},420 L${x + 60},420Z" fill="#fff3c2" opacity=".12"/>`).join('');
     // audience
     const cols = ['#9cd3ff', '#ffb38a', '#cfa8ff', '#9ee6c0', '#ff9ec0', '#ffe17a'];
@@ -69,7 +69,7 @@
       TT.Sound.stopMusic(); TT.Sound.cheer();
       const earned = TT.dailyBonus('show', 8, 2);
       walker.innerHTML = '';
-      flashes.innerHTML = `<g><rect x="120" y="150" width="360" height="130" rx="26" fill="#fffdf9" stroke="#5b3f58" stroke-width="5"/>
+      flashes.innerHTML = `<g>${TT.R(120, 150, 360, 130, 26, "#fffdf9", 5)}
         <text x="300" y="205" text-anchor="middle" font-family="Sniglet, 'Baloo 2', sans-serif" font-size="34" font-weight="800" fill="#e64f7c">What a show!</text>
         <text x="300" y="245" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-size="20" font-weight="700" fill="#5b3f58">${earned ? `+${earned} stitches for putting on a show` : 'Encore! Encore!'}</text></g>` + TT.FX.find(f => f.id === 'confetti').draw(null, true).replace(/<g class="fx-fall"/g, '<g class="fx-fall"');
       nameEl.textContent = 'Thanks for watching!';

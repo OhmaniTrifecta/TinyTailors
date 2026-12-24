@@ -376,9 +376,9 @@
     const s = 0.62;
     body().innerHTML = `<div class="rh">
       <svg class="rh-runway" viewBox="0 0 600 320" role="img" aria-label="${esc(me.name || 'Your critter')} on the runway">
-        <rect width="600" height="320" fill="#4a3566"/><path d="M0,0 L120,0 Q90,170 140,270 L0,270Z" fill="#e2668e"/><path d="M600,0 L480,0 Q510,170 460,270 L600,270Z" fill="#e2668e"/>
-        <rect width="600" height="24" fill="#c8507a"/>${S('M0,22 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0', '#ffd84d', 4)}
-        <path d="M230,250 L370,250 L450,320 L150,320Z" fill="#ffe0ea"/><path d="M300,24 L210,300 L390,300Z" fill="#fff3c2" opacity=".14"/>
+        ${TT.R(0, 0, 600, 320, 0, "#4a3566", 0)}${TT.P("M0,0 L120,0 Q90,170 140,270 L0,270Z", "#e2668e", 0)}${TT.P("M600,0 L480,0 Q510,170 460,270 L600,270Z", "#e2668e", 0)}
+        ${TT.R(0, 0, 600, 24, 0, "#c8507a", 0)}${S('M0,22 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0 q25,16 50,0', '#ffd84d', 4)}
+        ${TT.P("M230,250 L370,250 L450,320 L150,320Z", "#ffe0ea", 0)}<path d="M300,24 L210,300 L390,300Z" fill="#fff3c2" opacity=".14"/>
         <g id="rhCritter" transform="translate(${300 - 200 * s} ${312 - 440 * s}) scale(${s})">${frames.stand}</g><g id="rhFlash"></g>
         <text id="rhWord" x="300" y="70" text-anchor="middle" font-family="Sniglet, 'Baloo 2', sans-serif" font-size="34" font-weight="800" fill="#ffe17a" stroke="#5b3f58" stroke-width="6" paint-order="stroke"></text>
         <text id="rhCombo" x="300" y="104" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-size="20" font-weight="800" fill="#fff"></text></svg>
