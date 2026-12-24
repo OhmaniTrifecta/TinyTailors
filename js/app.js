@@ -707,7 +707,7 @@
     const scale = 2, pad = 40, band = withQR ? 230 : 160, W = vw * scale + pad * 2, H = vh * scale + pad * 2 + band;
     const cvs = document.createElement('canvas'); cvs.width = W; cvs.height = H;
     const g = cvs.getContext('2d');
-    const svg = TT.svg(inner, `0 0 ${vw} ${vh}`, `width="${vw * scale}" height="${vh * scale}"`);
+    const svg = TT.withLookDefs(TT.svg(inner, `0 0 ${vw} ${vh}`, `width="${vw * scale}" height="${vh * scale}"`));
     const img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     try { await img.decode(); } catch (e) { await new Promise(r => { img.onload = r; img.onerror = r; }); }
@@ -1087,6 +1087,7 @@
     const u = TT.countUnlockables();
     sheet('Settings', row('sound', 'Sound effects', 'Pops, sparkles and music') + row('speak', 'Read names out loud', 'Says each item’s name when you tap it') +
       row('calm', 'Calm mode', 'Turns off bouncing and falling effects') + row('big', 'Bigger buttons', 'Easier tapping for little fingers') +
+      row('look25', 'New 2.5D look', 'Soft light, shadows and shine on everything') +
       `<p class="modal-sub">You've unlocked ${u.got} of ${u.total} special items.</p>`);
   }
 
@@ -1303,6 +1304,7 @@
     $('#sheet').addEventListener('change', e => {
       const t = e.target; if (!t.matches('[data-set]')) return;
       PR.settings[t.dataset.set] = t.checked; TT.saveProgress(); applySettings();
+      if (t.dataset.set === 'look25') { TT.LOOK.on = t.checked; renderStage(false); renderDrawer(); renderTabs(); renderWallet(); }
       if (t.dataset.set === 'speak' && t.checked) Sound.say('Hello! I will read names out loud.');
     });
     $('#sheet').addEventListener('submit', e => {

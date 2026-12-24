@@ -119,12 +119,14 @@
     if (face.main) head += `<g transform="translate(0 ${eyeDY})">${face.main}</g>`;
     const hs = a.hatScale || 1;
     if (hat.main) head += `<g transform="translate(0 ${hatDY}) translate(200 110) scale(${hs}) translate(-200 -110)">${hat.main}</g>`;
+    if (TT.LOOK.on) body += TT.softShadow(208, 250, 86, 22); // the head's soft shadow on the body
     body += `<g transform="${tilt}">${head}</g>`;
     body += pose.draw ? pose.draw(pose) : ''; // a few poses add something (like the 67 pose's numbers)
 
     let out = '';
     if (opts.scene !== false) out += `<g class="scene">${scene.draw(null, pfx)}</g>`;
-    out += E(200, 424, 96, 13, '#5b3f58', 0, 'opacity=".12"');
+    // ground shadow (in the 2.5D look it is soft and falls a little right, away from the light)
+    out += TT.LOOK.on ? TT.softShadow(210, 425, 108, 17) : E(200, 424, 96, 13, '#5b3f58', 0, 'opacity=".12"');
     out += `<g transform="translate(0 ${pose.lift || 0})"><g class="${animated ? 'critter' : ''}" id="${pfx}critter">${body}</g></g>`;
     if (pet.main && opts.pet !== false) {
       const pp = st.petPos || { x: 0, y: 0 };

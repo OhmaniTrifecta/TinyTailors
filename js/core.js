@@ -36,18 +36,80 @@ window.TT = window.TT || {};
     };
   };
 
-  /* ---------- SVG primitives ---------- */
+  /* ---------- SVG primitives ----------
+     Two looks share every drawing: the classic flat cartoon (thick plum outlines), and the "2.5D look"
+     (a setting): one light above and a little to the left, so each filled shape gets a soft shaded
+     gradient, a bright edge facing the light and a thin dark edge opposite, and tubes (arms, legs,
+     sleeves) are shaded like cylinders. Shapes, sizes and positions are the same in both looks. */
+  const LOOK = TT.LOOK = { on: false };
   const st = (sw) => sw ? ` stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"` : '';
-  TT.P = (d, fill, sw = 4, x = '') => `<path d="${d}" fill="${fill}"${st(sw)} ${x}/>`;
-  TT.C = (cx, cy, r, fill, sw = 4, x = '') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${st(sw)} ${x}/>`;
-  TT.E = (cx, cy, rx, ry, fill, sw = 4, x = '') => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${st(sw)} ${x}/>`;
-  TT.R = (x, y, w, h, rx, fill, sw = 4, ex = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"${st(sw)} ${ex}/>`;
-  /* a plain stroked line / curve with no fill */
-  TT.S = (d, color = OL, w = 4, x = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
-  /* an outlined "tube": thick coloured stroke with a plum outline (arms, legs, tails, sleeves) */
-  TT.TUBE = (d, w, fill, x = '') =>
-    `<path d="${d}" fill="none" stroke="${OL}" stroke-width="${w + 8}" stroke-linecap="round" stroke-linejoin="round" ${x}/>` +
-    `<path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  // gradients live once in a tiny always-present SVG, so every picture on the page can use them
+  const DEFS = new Map();
+  let sprite = null;
+  function def(id, markup) {
+    if (sprite && !sprite.isConnected) { const all = [...DEFS.values()].join(''); sprite = null; mount(); sprite.innerHTML = all; }
+    if (DEFS.has(id)) return;
+    DEFS.set(id, markup);
+    mount();
+    sprite.insertAdjacentHTML('beforeend', markup);
+  }
+  function mount() {
+    if (!sprite) {
+      const host = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      host.setAttribute('aria-hidden', 'true'); host.setAttribute('width', '0'); host.setAttribute('height', '0');
+      host.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+      sprite = document.createElementNS('http://www.w3.org/2000/svg', 'defs'); host.appendChild(sprite);
+      (document.body || document.documentElement).appendChild(host);
+    }
+  }
+  const hex6 = f => { if (typeof f !== 'string' || f[0] !== '#') return null; let h = f.slice(1).toLowerCase(); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return /^[0-9a-f]{6}$/.test(h) ? h : null; };
+  const stops = list => list.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}"${a < 1 ? ` stop-opacity="${a}"` : ''}/>`).join('');
+  function qFill(h) {
+    const c = '#' + h;
+    def('q' + h, `<radialGradient id="q${h}" cx=".42" cy=".38" r=".74" fx=".3" fy=".24">${stops([[0, tint(c, 0.42)], [0.5, c], [1, shade(c, 0.24)]])}</radialGradient>`);
+    def('qe' + h, `<linearGradient id="qe${h}" x1="0" y1="0" x2="1" y2="1">${stops([[0, tint(c, 0.75)], [0.42, shade(c, 0.3)], [1, shade(c, 0.62)]])}</linearGradient>`);
+  }
+  function qShared() {
+    def('qshade', `<radialGradient id="qshade" cx=".42" cy=".38" r=".74" fx=".3" fy=".24">${stops([[0, '#ffffff', 0.4], [0.5, '#ffffff', 0], [1, '#3a2440', 0.26]])}</radialGradient>`);
+    def('qedge', `<linearGradient id="qedge" x1="0" y1="0" x2="1" y2="1">${stops([[0, '#ffffff', 0.8], [0.42, '#5b3f58', 0.55], [1, '#3a2440', 0.8]])}</linearGradient>`);
+    def('qsoft', `<radialGradient id="qsoft">${stops([[0, '#3a2440', 0.3], [0.55, '#3a2440', 0.14], [1, '#3a2440', 0]])}</radialGradient>`);
+  }
+  const noId = x => String(x).replace(/\bid="[^"]*"/g, '');
+  function shape(tag, attrs, fill, sw, x) {
+    if (!LOOK.on) return `<${tag} ${attrs} fill="${fill}"${st(sw)} ${x}/>`;
+    const h = hex6(fill), lw = (sw * 0.6).toFixed(2), cap = ' stroke-linejoin="round" stroke-linecap="round"';
+    if (h) { qFill(h); return `<${tag} ${attrs} fill="url(#q${h})"${sw ? ` stroke="url(#qe${h})" stroke-width="${lw}"${cap}` : ''} ${x}/>`; }
+    if (/^url\(/.test(fill)) { // fabric patterns: keep the pattern, lay the same light and shade over it
+      qShared();
+      return `<${tag} ${attrs} fill="${fill}"${sw ? ` stroke="url(#qedge)" stroke-width="${lw}"${cap}` : ''} ${x}/><${tag} ${attrs} fill="url(#qshade)" pointer-events="none" ${noId(x)}/>`;
+    }
+    return `<${tag} ${attrs} fill="${fill}"${sw ? ` stroke="${OL}" stroke-width="${(sw * 0.6).toFixed(2)}" stroke-opacity=".85"${cap}` : ''} ${x}/>`;
+  }
+  TT.P = (d, fill, sw = 4, x = '') => shape('path', `d="${d}"`, fill, sw, x);
+  TT.C = (cx, cy, r, fill, sw = 4, x = '') => shape('circle', `cx="${cx}" cy="${cy}" r="${r}"`, fill, sw, x);
+  TT.E = (cx, cy, rx, ry, fill, sw = 4, x = '') => shape('ellipse', `cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"`, fill, sw, x);
+  TT.R = (x, y, w, h, rx, fill, sw = 4, ex = '') => shape('rect', `x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"`, fill, sw, ex);
+  /* a plain stroked line / curve with no fill (thinner and softer in the 2.5D look) */
+  TT.S = (d, color = OL, w = 4, x = '') => (LOOK.on && color === OL)
+    ? `<path d="${d}" fill="none" stroke="${OL}" stroke-opacity=".85" stroke-width="${(w * 0.62).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
+    : `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  /* an outlined "tube": thick coloured stroke with a plum outline (arms, legs, tails, sleeves).
+     In the 2.5D look it is shaded like a cylinder: a bright line toward the light, a shaded far side. */
+  const line = (d, col, w, x, more = '') => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more} ${x}/>`;
+  TT.TUBE = (d, w, fill, x = '') => {
+    if (!LOOK.on) return line(d, OL, w + 8, x) + line(d, fill, w, x);
+    const h = hex6(fill), c = h ? '#' + h : null;
+    return line(d, c ? shade(c, 0.5) : '#6b4a68', w + 2.6, x) + line(d, fill, w, x) +
+      `<g transform="translate(${(w * 0.2).toFixed(1)} ${(w * 0.24).toFixed(1)})" pointer-events="none">${line(d, c ? shade(c, 0.3) : '#3a2440', (w * 0.34).toFixed(1), noId(x), `stroke-opacity="${c ? 0.55 : 0.22}"`)}</g>` +
+      `<g transform="translate(${(-w * 0.2).toFixed(1)} ${(-w * 0.24).toFixed(1)})" pointer-events="none">${line(d, c ? tint(c, 0.62) : '#ffffff', (w * 0.26).toFixed(1), noId(x), `stroke-opacity="${c ? 0.85 : 0.4}"`)}</g>`;
+  };
+  /* soft shadows for the 2.5D look (a ground shadow and the head's shadow on the body) */
+  TT.softShadow = (cx, cy, rx, ry) => { qShared(); return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#qsoft)" pointer-events="none"/>`; };
+  /* a stand-alone copy of an SVG (for saving a photo): adds the 2.5D gradients it uses */
+  TT.withLookDefs = svg => {
+    const ids = [...new Set((svg.match(/url\(#(q[a-z]*[0-9a-f]*)\)/g) || []).map(m => m.slice(5, -1)))].filter(id => DEFS.has(id));
+    return ids.length ? svg.replace(/<svg([^>]*)>/, m => `${m}<defs>${ids.map(id => DEFS.get(id)).join('')}</defs>`) : svg;
+  };
   TT.G = (inner, x = '') => `<g ${x}>${inner}</g>`;
   /* draw a left-side shape and its mirror on the right (canvas is 400 wide) */
   TT.SYM = (left) => left + `<g transform="matrix(-1 0 0 1 400 0)">${left}</g>`;

@@ -94,6 +94,11 @@ Rules:
   More patterns need a new share-code version first.
 - Poses: Point, Chill, Twirl and Jump have `hidden: true` (they looked like Wave, Stand, Dab and Hooray). Hidden items stay in their
   lists for share codes and games but aren't shown in menus or Surprise me (`owned`/`shown` in `js/app.js`). New poses go at the END (5 bits, up to 32).
+- 2.5D look (Dec 2026): a setting (`settings.look25`, off by default; `TT.LOOK.on`). It is done entirely in the drawing helpers in `js/core.js`
+  (`P/C/E/R/S/TUBE`): with it on, hex fills become shaded gradients (`q<hex>`), outlines become thin light-to-dark edges (`qe<hex>`),
+  tubes get cylinder shading, and `render.js` adds soft shadows (`TT.softShadow`). Gradients live in one shared hidden SVG; saved photos use
+  `TT.withLookDefs`. Paper doll/coloring pages force the classic art. New items need nothing special: draw them with the helpers as usual
+  (raw `<rect fill=…>` strings, like scene backgrounds, stay flat). A hand-drawn canvas sample of the look is a separate artifact, not part of the app.
 - Closet holds 30 looks; when full, the player picks which look to remove (`addToCloset` in `js/app.js`).
 - Credit on the title screen: "App design by Sophia and Sabrina Pernal" (no year).
 - After any change: bump `?v=` in index.html, commit with the attribution lines, push to `main`.

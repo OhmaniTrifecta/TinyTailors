@@ -16,11 +16,12 @@
   };
   { const old = load(); if (old && old.economy !== ECONOMY) TT.wipeGame(); }
   const fresh = () => ({ economy: ECONOMY, stitches: 0, unlocked: [], daily: { date: '', best: 0 }, streak: 0, lastDaily: '', best: {}, perDay: {}, favs: [], fabrics: [], seen: {},
-    settings: { sound: true, speak: false, calm: false, big: false } });
+    settings: { sound: true, speak: false, calm: false, big: false, look25: false } });
   const P = Object.assign(fresh(), load() || {});
   P.settings = Object.assign(fresh().settings, P.settings || {});
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { } };
   TT.progress = P;
+  TT.LOOK.on = !!P.settings.look25; // the 2.5D look (a setting)
   TT.saveProgress = save;
 
   /* ---------- prices: everything costs stitches ----------

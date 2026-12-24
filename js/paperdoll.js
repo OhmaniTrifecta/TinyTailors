@@ -172,6 +172,9 @@
     return { svg, title };
   };
 
+  // paper dolls and coloring pages always use the classic outlined art (kids cut and color them)
+  { const pd = TT.paperDollSVG; TT.paperDollSVG = (...args) => { const was = TT.LOOK.on; TT.LOOK.on = false; try { return pd(...args); } finally { TT.LOOK.on = was; } }; }
+
   /* SVG page -> PNG data URL */
   TT.pageToPNG = async function (svg, scale = 2) {
     const img = new Image();

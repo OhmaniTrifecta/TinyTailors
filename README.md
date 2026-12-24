@@ -72,7 +72,7 @@ Most clothes come in **21 colors** (plus a color mixer), a second **trim color**
 - **QR codes**: the share window shows a QR code friends can scan with their phone camera to open the app wearing your look ("Show it full screen" puts it next to your critter, or tap **QR code** in full-screen view). Photos have an "Add a QR code" checkbox (remembered), and paper doll and coloring pages always print one under the look.
 - **Printable paper doll** and **coloring page**: made from the exact look on screen. One letter-size page with your dressed-up look, the critter on a fold-out stand and every piece it wears with fold-over tabs. Print it, save it as a PDF, or save it as a picture.
 - **Search & Faves**: search all 400+ items, and star favorites into their own drawer.
-- **Settings**: sound, read item names out loud, calm mode (no animations), bigger buttons.
+- **Settings**: sound, read item names out loud, calm mode (no animations), bigger buttons, and the **New 2.5D look** (off by default): soft light from the upper left, shaded shapes with a bright edge toward the light, cylinder-shaded arms and legs, and soft shadows, on every critter, item, scene, thumbnail and photo. Paper dolls and coloring pages keep the classic outlines.
 - **Undo / Redo**, name tag with random silly names, photos, closet, drag your pet anywhere.
 
 ## Ideas from players
